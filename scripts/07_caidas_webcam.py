@@ -1,0 +1,280 @@
+"""Detección de caídas en directo con la webcam.
+
+Fotograma → modelo de pose (17 puntos) → reglas_caida.py → NORMAL / DUDA / CAIDA → aviso.
+
+Normas que cumple:
+  1. Avisa a una persona (aviso simulado en consola y pantalla). Nunca llama al 112.
+  2. No graba vídeo ni reconoce caras. Con la webcam no se guarda nada; solo se
+     puede guardar el vídeo de salida cuando la entrada es un fichero (--video).
+  3. Usa los 17 puntos en orden COCO (el 11 es la cadera izquierda).
+
+Teclas:
+  q / ESC  salir
+  z        marcar zonas de cama/sofá: clic izquierdo añade puntos, clic derecho cierra la zona
+  c        borrar todas las zonas
+  s        guardar las zonas (config/zonas.json), se cargan solas al arrancar
+  p        modo privacidad: solo el esqueleto sobre fondo negro
+  r        "atendido": la persona de guardia confirma y el sistema vuelve a NORMAL
+
+Ejemplos:
+  python scripts/07_caidas_webcam.py
+  python scripts/07_caidas_webcam.py --t-aviso 5            # para la demo, sin esperar 30 s
+  python scripts/07_caidas_webcam.py --modelo runs/pose/train/weights/best.pt
+  python scripts/07_caidas_webcam.py --video videos/prueba.mp4 --guardar resultados/prueba_decision.mp4
+"""
+import argparse
+import json
+import os
+import sys
+import time
+import unicodedata
+from datetime import datetime
+from pathlib import Path
+
+os.environ.setdefault('KMP_DUPLICATE_LIB_OK', 'TRUE')  # evita el error OMP #15 en Windows/conda
+
+import cv2  # noqa: E402
+import numpy as np  # noqa: E402
+from ultralytics import YOLO  # noqa: E402
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import reglas_caida as rc  # noqa: E402
+
+sys.stdout.reconfigure(encoding='utf-8')
+ROOT = Path(__file__).resolve().parents[1]
+ZONAS_JSON = ROOT / 'config' / 'zonas.json'
+ANCHO_PANTALLA = 960  # se dibuja siempre a este ancho para que el texto se lea
+
+# Pares de puntos COCO que forman el esqueleto
+ESQUELETO = [(5, 6), (5, 7), (7, 9), (6, 8), (8, 10), (5, 11), (6, 12), (11, 12),
+             (11, 13), (13, 15), (12, 14), (14, 16), (0, 5), (0, 6)]
+COLOR = {rc.NORMAL: (60, 180, 60), rc.DUDA: (0, 190, 255), rc.CAIDA: (40, 40, 230)}  # BGR
+
+
+def ascii(texto):
+    """cv2.putText no dibuja tildes ni ñ."""
+    return unicodedata.normalize('NFKD', texto).encode('ascii', 'ignore').decode()
+
+
+def escribir(img, texto, xy, escala=0.6, color=(255, 255, 255), grosor=1):
+    texto, (x, y) = ascii(texto), xy
+    # Borde negro dibujando el texto desplazado (en OpenCV 5 un trazo más grueso ensancha el texto).
+    for dx, dy in ((-2, 0), (2, 0), (0, -2), (0, 2), (-1, -1), (1, 1), (-1, 1), (1, -1)):
+        cv2.putText(img, texto, (x + dx, y + dy), cv2.FONT_HERSHEY_SIMPLEX, escala, (0, 0, 0), grosor, cv2.LINE_AA)
+    cv2.putText(img, texto, (x, y), cv2.FONT_HERSHEY_SIMPLEX, escala, color, grosor, cv2.LINE_AA)
+
+
+def dibujar_esqueleto(img, puntos, caja, color):
+    x1, y1, x2, y2 = map(int, caja)
+    cv2.rectangle(img, (x1, y1), (x2, y2), color, 2)
+    for a, b in ESQUELETO:
+        if puntos[a][2] >= rc.CONF_KP_MIN and puntos[b][2] >= rc.CONF_KP_MIN:
+            cv2.line(img, tuple(map(int, puntos[a][:2])), tuple(map(int, puntos[b][:2])), color, 3, cv2.LINE_AA)
+    for x, y, c in puntos:
+        if c >= rc.CONF_KP_MIN:
+            cv2.circle(img, (int(x), int(y)), 4, (255, 255, 255), -1, cv2.LINE_AA)
+
+
+def dibujar_zonas(img, zonas, en_curso):
+    h, w = img.shape[:2]
+    capa = img.copy()
+    for z in zonas:
+        pts = np.array([(int(x * w), int(y * h)) for x, y in z], np.int32)
+        cv2.fillPoly(capa, [pts], (200, 120, 40))
+        cv2.polylines(img, [pts], True, (255, 170, 60), 2)
+    cv2.addWeighted(capa, 0.25, img, 0.75, 0, img)
+    for z in zonas:
+        x, y = z[0]
+        escribir(img, 'cama/sofa', (int(x * w) + 5, int(y * h) + 20), 0.5, (255, 200, 120))
+    if en_curso:
+        pts = [(int(x * w), int(y * h)) for x, y in en_curso]
+        for p in pts:
+            cv2.circle(img, p, 5, (255, 170, 60), -1)
+        if len(pts) > 1:
+            cv2.polylines(img, [np.array(pts, np.int32)], False, (255, 170, 60), 2)
+
+
+def dibujar_panel(img, d, t_aviso, fps, aviso_activo, marcando):
+    h, w = img.shape[:2]
+    color = COLOR[d.estado]
+    cv2.rectangle(img, (0, 0), (w, 70), color, -1)
+    titulo = {rc.NORMAL: 'NORMAL', rc.DUDA: 'DUDA - posible caida', rc.CAIDA: 'CAIDA - AVISO ENVIADO'}[d.estado]
+    escribir(img, titulo, (12, 32), 0.9, (255, 255, 255), 2)
+    escribir(img, d.motivo, (12, 60), 0.6)
+    if d.estado in (rc.DUDA, rc.CAIDA):
+        # Barra de progreso hasta el aviso
+        progreso = min(d.segundos / t_aviso, 1.0) if t_aviso else 1.0
+        cv2.rectangle(img, (w - 260, 20), (w - 20, 44), (255, 255, 255), 2)
+        cv2.rectangle(img, (w - 258, 22), (w - 258 + int(236 * progreso), 42), (255, 255, 255), -1)
+        escribir(img, f'{d.segundos:4.1f} / {t_aviso:g} s', (w - 255, 64), 0.55)
+
+    lineas = [f'postura: {d.postura}', f'FPS: {fps:4.1f}']
+    if d.medidas is not None:
+        ang = f'{d.medidas.angulo:.0f} grados' if d.medidas.angulo is not None else '-'
+        alt = f'{d.alto_rel:.2f}' if d.alto_rel is not None else '-'
+        lineas[1:1] = [f'tronco: {ang}', f'altura/de pie: {alt}', f'bajada: {d.velocidad:+.2f} alturas/s']
+    for i, texto in enumerate(lineas):
+        escribir(img, texto, (12, h - 20 - 24 * (len(lineas) - 1 - i)), 0.55)
+
+    if aviso_activo:
+        cv2.rectangle(img, (w // 2 - 290, h // 2 - 45), (w // 2 + 290, h // 2 + 45), COLOR[rc.CAIDA], -1)
+        escribir(img, 'AVISO ENVIADO AL FAMILIAR', (w // 2 - 250, h // 2 - 5), 0.9, (255, 255, 255), 2)
+        escribir(img, 'Pulsa R cuando este atendido', (w // 2 - 200, h // 2 + 30), 0.6)
+    if marcando:
+        escribir(img, 'MARCANDO ZONA: clic izq = punto, clic der = cerrar', (12, 100), 0.6, (255, 200, 120), 2)
+
+
+def enviar_aviso(d):
+    """Aviso simulado. Aquí iría la notificación real (SMS, app) al familiar o a teleasistencia.
+    Nunca se llama al 112: decide la persona que recibe el aviso."""
+    hora = datetime.now().strftime('%H:%M:%S')
+    print(f'[{hora}] AVISO al contacto: posible caída. {d.motivo}. Llame para comprobar.', flush=True)
+
+
+def cargar_zonas():
+    if ZONAS_JSON.is_file():
+        return json.loads(ZONAS_JSON.read_text(encoding='utf-8'))
+    return []
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    p.add_argument('--camara', type=int, default=0, help='índice de la webcam')
+    p.add_argument('--video', type=Path, help='usar un fichero de vídeo en vez de la webcam')
+    p.add_argument('--modelo', default=str(ROOT / 'yolo26s-pose.pt'), help='pesos del modelo de pose (p. ej. best.pt)')
+    p.add_argument('--t-aviso', type=float, default=rc.T_SUELO_AVISO, help='segundos en el suelo antes de avisar')
+    p.add_argument('--imgsz', type=int, default=640)
+    p.add_argument('--conf', type=float, default=0.25, help='confianza mínima de detección de persona')
+    p.add_argument('--device', default=None, help='0 = GPU, cpu = CPU (por defecto, automático)')
+    p.add_argument('--guardar', type=Path, help='guardar el vídeo con la decisión (solo con --video)')
+    p.add_argument('--sin-ventana', action='store_true', help='no mostrar ventana (procesar un --video)')
+    args = p.parse_args()
+
+    if args.guardar and not args.video:
+        sys.exit('Norma 2: con la webcam no se graba vídeo. --guardar solo funciona con --video.')
+    if args.sin_ventana and not args.video:
+        sys.exit('--sin-ventana solo tiene sentido con --video.')
+
+    modelo = YOLO(args.modelo)
+    if args.video:
+        cap = cv2.VideoCapture(str(args.video))
+        fps_video = cap.get(cv2.CAP_PROP_FPS) or 25.0
+    else:
+        cap = cv2.VideoCapture(args.camara, cv2.CAP_DSHOW if os.name == 'nt' else cv2.CAP_ANY)
+        fps_video = None
+    if not cap.isOpened():
+        sys.exit(f'No se pudo abrir {"el vídeo " + str(args.video) if args.video else "la cámara " + str(args.camara)}')
+
+    zonas = cargar_zonas()
+    detector = rc.DetectorCaidas(t_suelo_aviso=args.t_aviso, zonas_descanso=zonas)
+    estado = {'marcando': False, 'en_curso': [], 'tam': (1, 1)}
+
+    def raton(evento, x, y, *_):
+        if not estado['marcando']:
+            return
+        w, h = estado['tam']
+        if evento == cv2.EVENT_LBUTTONDOWN:
+            estado['en_curso'].append((x / w, y / h))
+        elif evento == cv2.EVENT_RBUTTONDOWN:
+            if len(estado['en_curso']) >= 3:
+                zonas.append(estado['en_curso'])
+            estado['en_curso'], estado['marcando'] = [], False
+
+    ventana = 'Deteccion de caidas'
+    if not args.sin_ventana:
+        cv2.namedWindow(ventana, cv2.WINDOW_NORMAL)
+        cv2.setMouseCallback(ventana, raton)
+
+    escritor = None
+    privacidad = aviso_activo = False
+    n_frame, t0, fps = 0, time.monotonic(), 0.0
+    ultimo = time.monotonic()
+    print(f'Modelo: {args.modelo} | aviso a los {args.t_aviso:g} s | zonas: {len(zonas)}')
+    try:
+        while True:
+            ok, frame = cap.read()
+            if not ok:
+                if args.video:
+                    break
+                continue
+            h, w = frame.shape[:2]
+            # Reloj: tiempo real con la webcam; tiempo del vídeo con un fichero.
+            t = n_frame / fps_video if fps_video else time.monotonic() - t0
+            n_frame += 1
+
+            res = modelo.predict(frame, imgsz=args.imgsz, conf=args.conf, device=args.device, verbose=False)[0]
+            dets = []
+            if res.boxes is not None and res.keypoints is not None and len(res.boxes):
+                cajas = res.boxes.xyxy.cpu().numpy()
+                confs = res.boxes.conf.cpu().numpy()
+                puntos = res.keypoints.data.cpu().numpy()
+                dets = [(cajas[i], puntos[i], confs[i]) for i in range(len(cajas))]
+            persona = rc.elegir_persona(dets)
+            if persona is None:
+                d = detector.actualizar(t)
+            else:
+                caja, pts, _ = persona
+                d = detector.actualizar(t, pts, caja, w, h)
+
+            if d.evento == 'AVISO':
+                aviso_activo = True
+                enviar_aviso(d)
+            elif d.evento == 'CAIDA_RECUPERADA':
+                print(f'[{datetime.now():%H:%M:%S}] Registro: caída con recuperación (se levantó sola). Sin aviso.')
+            elif d.evento == 'LEVANTADA_TRAS_AVISO':
+                print(f'[{datetime.now():%H:%M:%S}] Se ha levantado tras el aviso.')
+
+            # Dibujo: se escala a ANCHO_PANTALLA (las reglas ya han usado la imagen original).
+            k = ANCHO_PANTALLA / w
+            lienzo = cv2.resize(frame, (ANCHO_PANTALLA, round(h * k)))
+            if privacidad:
+                lienzo[:] = 0
+            dibujar_zonas(lienzo, zonas, estado['en_curso'])
+            if persona is not None:
+                pts_dib = persona[1].copy()
+                pts_dib[:, :2] *= k
+                dibujar_esqueleto(lienzo, pts_dib, np.asarray(persona[0]) * k, COLOR[d.estado])
+            ahora = time.monotonic()
+            fps = 0.9 * fps + 0.1 / max(ahora - ultimo, 1e-3)  # media suavizada
+            ultimo = ahora
+            dibujar_panel(lienzo, d, args.t_aviso, fps, aviso_activo, estado['marcando'])
+            estado['tam'] = lienzo.shape[1], lienzo.shape[0]  # el ratón marca sobre lo que se ve
+
+            if args.guardar:
+                if escritor is None:
+                    args.guardar.parent.mkdir(parents=True, exist_ok=True)
+                    escritor = cv2.VideoWriter(str(args.guardar), cv2.VideoWriter_fourcc(*'mp4v'), fps_video,
+                                               (lienzo.shape[1], lienzo.shape[0]))
+                escritor.write(lienzo)
+            if args.sin_ventana:
+                continue
+
+            cv2.imshow(ventana, lienzo)
+            tecla = cv2.waitKey(1) & 0xFF
+            if tecla in (ord('q'), 27):
+                break
+            elif tecla == ord('z'):
+                estado['marcando'], estado['en_curso'] = True, []
+            elif tecla == ord('c'):
+                zonas.clear()
+            elif tecla == ord('s'):
+                ZONAS_JSON.parent.mkdir(parents=True, exist_ok=True)
+                ZONAS_JSON.write_text(json.dumps(zonas, indent=2), encoding='utf-8')
+                print(f'Zonas guardadas en {ZONAS_JSON.relative_to(ROOT)}')
+            elif tecla == ord('p'):
+                privacidad = not privacidad
+            elif tecla == ord('r'):
+                # La persona de guardia ha atendido el aviso: se reinicia el detector.
+                detector = rc.DetectorCaidas(t_suelo_aviso=args.t_aviso, zonas_descanso=zonas)
+                aviso_activo = False
+                print(f'[{datetime.now():%H:%M:%S}] Aviso atendido. Vuelta a NORMAL.')
+    finally:
+        cap.release()
+        if escritor is not None:
+            escritor.release()
+            print(f'Vídeo guardado en {args.guardar}')
+        cv2.destroyAllWindows()
+
+
+if __name__ == '__main__':
+    main()

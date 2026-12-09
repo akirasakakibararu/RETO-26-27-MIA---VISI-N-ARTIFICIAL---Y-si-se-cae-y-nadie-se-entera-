@@ -38,8 +38,10 @@ Fotograma → Modelo de pose (YOLO26-pose) → 17 puntos + confianza → Reglas 
 │   ├── 05_generar_keypoints.py      # Extracción de pose (versión 1)
 │   ├── 05_generar_keypoints_v2.py   # Extracción de pose + ByteTrack, reanudable
 │   ├── 06_evaluar_reglas.py         # Aplica las reglas a los CSV de keypoints y mide aciertos
+│   ├── 07_caidas_webcam.py          # Demo en directo con la webcam
 │   ├── reglas_caida.py              # Reglas de caída con zona de duda (NORMAL/DUDA/CAIDA)
 │   └── descargar_fallvision.py
+├── config/zonas.json                # Zonas de cama/sofá marcadas en la webcam (se crea con la tecla S)
 ├── docs/definicion_caida.md         # Qué es una caída y por qué cada umbral
 ├── resultados/                      # Salidas de la evaluación de reglas
 ├── datasets/fallvision/
@@ -85,7 +87,24 @@ python scripts/05_generar_keypoints_v2.py --prueba
 
 # 3. Aplicar las reglas y ver aciertos (--detalle: fotograma a fotograma)
 python scripts/06_evaluar_reglas.py
+
+# 4. Demo en directo con la webcam (--t-aviso 5 para no esperar 30 s)
+python scripts/07_caidas_webcam.py --t-aviso 5
+
+# Vídeo con la decisión en pantalla (solo desde fichero: con la webcam no se graba)
+python scripts/07_caidas_webcam.py --video videos/prueba.mp4 --guardar resultados/prueba_decision.mp4
 ```
+
+### Teclas de la demo
+
+| Tecla | Acción |
+|---|---|
+| `Z` | Marcar una zona de cama/sofá (clic izquierdo añade puntos, clic derecho la cierra) |
+| `S` | Guardar las zonas en `config/zonas.json` |
+| `C` | Borrar las zonas |
+| `P` | Modo privacidad: solo el esqueleto sobre fondo negro |
+| `R` | Aviso atendido: vuelve a NORMAL |
+| `Q` / `Esc` | Salir |
 
 ## Qué no está en el repositorio
 
@@ -104,7 +123,7 @@ python scripts/06_evaluar_reglas.py
 - [ ] Reentrenamiento (`best.pt`)
 - [x] Reglas y zona de duda (provisional, pendiente de ajustar con train)
 - [ ] Pruebas y análisis de fallos
-- [ ] Demo con webcam
+- [x] Demo con webcam (`07_caidas_webcam.py`)
 
 ## Fuentes y licencias
 
