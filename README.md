@@ -37,7 +37,11 @@ Fotograma → Modelo de pose (YOLO26-pose) → 17 puntos + confianza → Reglas 
 │   ├── 03_extraer_videos.py         # Extrae los .rar (7-Zip) y genera el catálogo
 │   ├── 05_generar_keypoints.py      # Extracción de pose (versión 1)
 │   ├── 05_generar_keypoints_v2.py   # Extracción de pose + ByteTrack, reanudable
+│   ├── 06_evaluar_reglas.py         # Aplica las reglas a los CSV de keypoints y mide aciertos
+│   ├── reglas_caida.py              # Reglas de caída con zona de duda (NORMAL/DUDA/CAIDA)
 │   └── descargar_fallvision.py
+├── docs/definicion_caida.md         # Qué es una caída y por qué cada umbral
+├── resultados/                      # Salidas de la evaluación de reglas
 ├── datasets/fallvision/
 │   ├── metadata/                    # Catálogo de vídeos (fps, resolución, postura, etiqueta)
 │   ├── benchmarks/                  # Comparativa de configuraciones (imgsz, conf, fps)
@@ -78,6 +82,9 @@ python scripts/03_extraer_videos.py
 
 # 2. Extraer keypoints (modo prueba: 12 vídeos)
 python scripts/05_generar_keypoints_v2.py --prueba
+
+# 3. Aplicar las reglas y ver aciertos (--detalle: fotograma a fotograma)
+python scripts/06_evaluar_reglas.py
 ```
 
 ## Qué no está en el repositorio
@@ -91,11 +98,11 @@ python scripts/05_generar_keypoints_v2.py --prueba
 - [x] Descarga y catalogación de FallVision
 - [x] Extracción de keypoints con YOLO26-pose + ByteTrack
 - [x] Comparativa de configuraciones del modelo de pose
-- [ ] Definición de caída para el cliente
+- [ ] Definición de caída para el cliente (plantilla en `docs/`, umbrales provisionales)
 - [ ] Vídeos sintéticos y etiquetado
 - [ ] Reparto train / validación / test por vídeo
 - [ ] Reentrenamiento (`best.pt`)
-- [ ] Reglas y zona de duda
+- [x] Reglas y zona de duda (provisional, pendiente de ajustar con train)
 - [ ] Pruebas y análisis de fallos
 - [ ] Demo con webcam
 

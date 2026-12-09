@@ -69,32 +69,38 @@ ___
 
 <!-- El nombre de la columna "Constante" debe existir tal cual en el código. -->
 
+> Valores **provisionales**, puestos al escribir las reglas en `scripts/reglas_caida.py`. Ajustar solo con vídeos de train/validación (norma 4) y completar «Fuente».
+
 | # | Decisión | Valor | Por qué (pensando en el cliente) | Fuente | Constante |
 |---|---|---|---|---|---|
-| D1 | Segundos en el suelo antes de avisar | ___ s | ___ | ___ | `T_SUELO_AVISO` |
-| D2 | Velocidad mínima de bajada para "caída rápida" | ___ | ___ | ___ | `V_CAIDA_MIN` |
-| D3 | Cómo se decide "está en el suelo" | ___ | ___ | ___ | `___` |
-| D4 | Cama vs. suelo | ___ | ___ | ___ | `___` |
-| D5 | Si se cae y se levanta sola en < ___ s | ¿avisa? ___ | ___ | ___ | `T_LEVANTA_SOLA` |
-| D6 | Si la persona desaparece justo tras bajar de golpe | ___ | ___ | ___ | `T_OCLUSION` |
-| D7 | Si la persona sale andando de la imagen | ___ | ___ | ___ | `___` |
-| D8 | Confianza mínima de un punto para usarlo | ___ | ___ | ___ | `CONF_KP_MIN` |
-| D9 | Qué hace el sistema si no ve a nadie | ___ | ___ | ___ | `___` |
+| D1 | Segundos en el suelo antes de avisar | 30 s | Da tiempo a que intente levantarse (reacciona más despacio), pero no la deja mucho en el suelo | ___ | `T_SUELO_AVISO` |
+| D2 | Velocidad mínima de bajada de los hombros para "bajada brusca" | 0,8 alturas/s (medida en 0,5 s) | Sentarse despacio queda muy por debajo; tropezón y desmayo, por encima | ___ | `V_CAIDA_MIN`, `VENTANA_VEL` |
+| D3 | Cómo se decide "está en el suelo" | Tronco ≥ 60° de la vertical **o** caja ancho/alto ≥ 1,2 (tumbado), **o** altura < 55 % de su altura de pie (encogido) | Cubre tumbada de lado, boca arriba y encogida tras un desmayo o una caída lenta | ___ | `ANG_TUMBADO`, `RATIO_TUMBADO`, `ALTURA_BAJA` |
+| D3b | Tiempo en el suelo para entrar en DUDA sin bajada brusca | 1 s | Caída lenta (se escurre de la silla): no hay velocidad, solo postura. La DUDA no avisa, así que puede ser sensible | ___ | `T_CONFIRMA_SUELO` |
+| D4 | Cama vs. suelo | Zonas de cama y sofá marcadas por el instalador; tumbada dentro de una zona = normal. Dejarse caer en ellas tampoco cuenta como bajada brusca | Con solo 17 puntos son casi iguales; la cámara es fija, así que la cama no se mueve | Enunciado, pregunta C | `ZONAS_DESCANSO` |
+| D5 | Si se cae y se levanta sola | No avisa; registra `CAIDA_RECUPERADA`. Cuenta como levantada tras 3 s seguidos fuera del suelo | Si puede levantarse no hace falta llamar, pero conviene que la familia lo sepa | ___ | `T_RECUPERADO` |
+| D6 | Si desaparece estando en el suelo o tras bajar | Sigue en DUDA y cuenta el tiempo; avisa a los 30 s sin verla | Puede estar tapada por la cama o un mueble: «no la veo» no es «todo bien» | Enunciado, pregunta B | `T_OCLUSION` |
+| D6b | Huecos cortos del modelo | < 0,5 s se ignoran | El modelo a veces pierde a la persona un fotograma | ___ | `T_TOLERANCIA_PERDIDA` |
+| D7 | Si sale andando por un borde de la imagen | No es caída: «ha salido de la imagen» | Se fue de pie por la puerta | ___ | `MARGEN_BORDE` |
+| D8 | Confianza mínima de un punto para usarlo | 0,3 | Por debajo, el punto suele estar inventado (de noche, tapado) | ___ | `CONF_KP_MIN` |
+| D9 | Qué hace si no ve a nadie | Si antes estaba de pie y normal: nada («sin persona»). Si estaba en el suelo o en duda: ver D6 | ___ | ___ | — |
+| D10 | Varias personas en la imagen | Se sigue a la de caja más grande | Vive sola; el resto suelen ser detecciones falsas o visitas | ___ | `elegir_persona()` |
 
 ### Zona de duda
 
 <!-- Casos que no son claramente caída ni claramente normales. -->
 
-- **Cuándo entra en duda:** ___
-- **Qué hace el sistema en duda:** ___ (p. ej. espera más, muestra «posible caída», aviso de menor prioridad)
-- **Cuándo sale de la duda:** hacia **caída** si ___; hacia **normal** si ___.
+- **Cuándo entra en duda:** bajada brusca (D2), o en el suelo fuera de cama/sofá durante 1 s (D3b), o desaparece estando en el suelo (D6).
+- **Qué hace el sistema en duda:** no avisa; muestra «posible caída» y cuenta los segundos desde que empezó.
+- **Cuándo sale de la duda:** hacia **caída** si sigue en el suelo o sin verse `T_SUELO_AVISO` s; hacia **normal** si está fuera del suelo `T_RECUPERADO` s seguidos o sale de pie por un borde.
 
 ### Estados del sistema
 
 ```
-NORMAL ──(___)──► DUDA ──(___)──► CAÍDA ──► AVISO a una persona
-   ▲                 │
-   └─────(___)───────┘
+NORMAL ──(bajada brusca / 1 s en el suelo / desaparece en el suelo)──► DUDA
+DUDA   ──(3 s fuera del suelo, o sale de pie por un borde)───────────► NORMAL
+DUDA   ──(30 s en el suelo o sin verse)──────────────────────────────► CAÍDA ──► AVISO a una persona
+CAÍDA  ──(3 s fuera del suelo)───────────────────────────────────────► NORMAL
 ```
 
 ---
@@ -103,7 +109,10 @@ NORMAL ──(___)──► DUDA ──(___)──► CAÍDA ──► AVISO a u
 
 <!-- Qué casos no resolvemos bien y por qué. Mejor decirlo antes de que lo pregunten. -->
 
-- ___
+- Sin zonas de cama/sofá marcadas, acostarse en la cama se confunde con estar en el suelo.
+- Los clips de FallVision duran 2-5 s: no sirven para comprobar el aviso a los 30 s, solo la entrada en DUDA.
+- Si al empezar no se ve a la persona de pie, la «altura de pie» se estima peor y la velocidad pierde fiabilidad.
+- Agacharse o arrodillarse más de 1 s entra en DUDA (sin avisar); solo avisaría si dura 30 s.
 - ___
 
 ---
