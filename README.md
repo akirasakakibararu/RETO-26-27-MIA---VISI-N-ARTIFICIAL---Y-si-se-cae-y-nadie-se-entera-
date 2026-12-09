@@ -1,0 +1,107 @@
+# ¿Y si se cae y nadie se entera?
+
+Reto 26-27 · MIA · Visión artificial.
+
+Sistema de detección de caídas para personas mayores que viven solas. Una cámara fija observa la habitación, un modelo de pose localiza los 17 puntos del cuerpo y unas reglas propias deciden si ha habido una caída. Si la hay, se avisa a un familiar o a la persona de guardia de teleasistencia, que llama y decide qué hacer.
+
+```
+Fotograma → Modelo de pose (YOLO26-pose) → 17 puntos + confianza → Reglas → ¿Caída? → Aviso a una persona
+```
+
+## Normas del sistema
+
+1. Avisa a una persona. **Nunca llama al 112** por su cuenta.
+2. No graba vídeo ni reconoce caras.
+3. Los 17 puntos siguen siempre el orden COCO (el 11 es la cadera izquierda).
+4. Los vídeos de test no se usan para ajustar las reglas.
+5. Se declara para qué y con qué rol se ha usado IA.
+
+## Orden de los 17 puntos (COCO)
+
+| # | Punto | # | Punto | # | Punto |
+|---|---|---|---|---|---|
+| 0 | nose | 6 | right_shoulder | 12 | right_hip |
+| 1 | left_eye | 7 | left_elbow | 13 | left_knee |
+| 2 | right_eye | 8 | right_elbow | 14 | right_knee |
+| 3 | left_ear | 9 | left_wrist | 15 | left_ankle |
+| 4 | right_ear | 10 | right_wrist | 16 | right_ankle |
+| 5 | left_shoulder | 11 | left_hip | | |
+
+## Estructura
+
+```
+├── scripts/
+│   ├── 00_probar_conexion.py        # Comprueba el acceso a Harvard Dataverse
+│   ├── 01_explorar_dataverse.py     # Lista los ficheros del dataset FallVision
+│   ├── 02_descargar_videos.py       # Descarga reanudable con verificación MD5
+│   ├── 03_extraer_videos.py         # Extrae los .rar (7-Zip) y genera el catálogo
+│   ├── 05_generar_keypoints.py      # Extracción de pose (versión 1)
+│   ├── 05_generar_keypoints_v2.py   # Extracción de pose + ByteTrack, reanudable
+│   └── descargar_fallvision.py
+├── datasets/fallvision/
+│   ├── metadata/                    # Catálogo de vídeos (fps, resolución, postura, etiqueta)
+│   ├── benchmarks/                  # Comparativa de configuraciones (imgsz, conf, fps)
+│   └── pose_v2/                     # Keypoints extraídos (CSV/JSON)
+├── original/posture-aware-fall-detection-main/   # Proyecto de referencia (licencia MIT)
+├── videos/                          # Vídeos de prueba
+├── extraer_esqueletos.py            # Ejemplo mínimo: vídeo → CSV de keypoints
+├── yolo26s-pose.pt                  # Pesos del modelo de pose
+└── requirements.txt
+```
+
+## Instalación
+
+```bash
+conda create -n caidas python=3.12
+conda activate caidas
+# PyTorch con CUDA (ajustar a la versión de CUDA disponible)
+pip install torch torchvision --index-url https://download.pytorch.org/whl/cu124
+pip install -r requirements.txt
+```
+
+Para extraer los `.rar` de FallVision hace falta [7-Zip](https://www.7-zip.org/).
+
+En Windows, si aparece el error `OMP: Error #15`, definir antes de ejecutar:
+
+```powershell
+$env:KMP_DUPLICATE_LIB_OK="TRUE"
+```
+
+## Uso
+
+```bash
+# 1. Descargar y preparar FallVision (~16 GB, no incluido en el repositorio)
+python scripts/00_probar_conexion.py
+python scripts/01_explorar_dataverse.py
+python scripts/02_descargar_videos.py
+python scripts/03_extraer_videos.py
+
+# 2. Extraer keypoints (modo prueba: 12 vídeos)
+python scripts/05_generar_keypoints_v2.py --prueba
+```
+
+## Qué no está en el repositorio
+
+- `datasets/fallvision/raw/` y `archives/`: los vídeos de FallVision (16 GB). Se descargan con los scripts 00-03.
+- `datasets/fallvision/benchmarks/*/annotated/`: vídeos anotados con el esqueleto. Se regeneran con `05_generar_keypoints_v2.py`.
+- `runs/`: salidas de entrenamiento, salvo los `best.pt`.
+
+## Estado
+
+- [x] Descarga y catalogación de FallVision
+- [x] Extracción de keypoints con YOLO26-pose + ByteTrack
+- [x] Comparativa de configuraciones del modelo de pose
+- [ ] Definición de caída para el cliente
+- [ ] Vídeos sintéticos y etiquetado
+- [ ] Reparto train / validación / test por vídeo
+- [ ] Reentrenamiento (`best.pt`)
+- [ ] Reglas y zona de duda
+- [ ] Pruebas y análisis de fallos
+- [ ] Demo con webcam
+
+## Fuentes y licencias
+
+- **FallVision**: dataset de vídeos de caídas y actividades diarias, Harvard Dataverse.
+- **UR Fall Detection Dataset**: B. Kwolek y M. Kępski, «Human fall detection on embedded platform using depth maps and wireless accelerometer», *Computer Methods and Programs in Biomedicine*, 117(3), 489-501, 2014. Licencia CC BY-NC-SA 4.0. <https://fenix.ur.edu.pl/mkepski/ds/uf.html>
+- **Ultralytics YOLO26-pose**: <https://docs.ultralytics.com>
+- **posture-aware-fall-detection**: proyecto de referencia incluido en `original/`, con licencia MIT.

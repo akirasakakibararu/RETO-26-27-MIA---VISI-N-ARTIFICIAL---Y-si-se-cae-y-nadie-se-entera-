@@ -1,0 +1,2300 @@
+{
+    "status": "OK",
+    "data": {
+        "id": 8137768,
+        "identifier": "DVN/75QPKK",
+        "persistentUrl": "https://doi.org/10.7910/DVN/75QPKK",
+        "protocol": "doi",
+        "authority": "10.7910",
+        "separator": "/",
+        "publisher": "Harvard Dataverse",
+        "publicationDate": "2024-03-10",
+        "storageIdentifier": "s3://10.7910/DVN/75QPKK",
+        "effectiveDatasetFileCountLimit": 1000,
+        "datasetFileUploadsAvailable": 940,
+        "datasetType": "dataset",
+        "locks": [],
+        "latestVersion": {
+            "id": 435976,
+            "datasetId": 8137768,
+            "datasetPersistentId": "doi:10.7910/DVN/75QPKK",
+            "datasetType": "dataset",
+            "storageIdentifier": "s3://10.7910/DVN/75QPKK",
+            "versionNumber": 2,
+            "internalVersionNumber": 23,
+            "versionMinorNumber": 0,
+            "versionState": "RELEASED",
+            "latestVersionPublishingState": "RELEASED",
+            "deaccessionLink": "",
+            "productionDate": "2024-01-10",
+            "lastUpdateTime": "2025-02-02T10:32:32Z",
+            "releaseTime": "2025-02-02T10:32:32Z",
+            "createTime": "2025-02-02T09:53:22Z",
+            "publicationDate": "2024-03-10",
+            "citationDate": "2024-03-10",
+            "effectiveDatasetFileCountLimit": 1000,
+            "datasetFileUploadsAvailable": 940,
+            "license": {
+                "name": "CC0 1.0",
+                "uri": "http://creativecommons.org/publicdomain/zero/1.0",
+                "iconUri": "https://licensebuttons.net/p/zero/1.0/88x31.png",
+                "rightsIdentifier": "CC0-1.0",
+                "rightsIdentifierScheme": "SPDX",
+                "schemeUri": "https://spdx.org/licenses/",
+                "languageCode": "en"
+            },
+            "fileAccessRequest": true,
+            "metadataBlocks": {
+                "citation": {
+                    "displayName": "Citation Metadata",
+                    "name": "citation",
+                    "fields": [
+                        {
+                            "typeName": "title",
+                            "multiple": false,
+                            "typeClass": "primitive",
+                            "value": "Fall Vision: A Benchmark Video Dataset for Advancing Fall Detection Technology"
+                        },
+                        {
+                            "typeName": "author",
+                            "multiple": true,
+                            "typeClass": "compound",
+                            "value": [
+                                {
+                                    "authorName": {
+                                        "typeName": "authorName",
+                                        "multiple": false,
+                                        "typeClass": "primitive",
+                                        "value": "Rahman, Nakiba Nuren"
+                                    },
+                                    "authorAffiliation": {
+                                        "typeName": "authorAffiliation",
+                                        "multiple": false,
+                                        "typeClass": "primitive",
+                                        "value": "University of Asia Pacific"
+                                    },
+                                    "authorIdentifierScheme": {
+                                        "typeName": "authorIdentifierScheme",
+                                        "multiple": false,
+                                        "typeClass": "controlledVocabulary",
+                                        "value": "ORCID"
+                                    },
+                                    "authorIdentifier": {
+                                        "typeName": "authorIdentifier",
+                                        "multiple": false,
+                                        "typeClass": "primitive",
+                                        "value": "0009-0009-6089-1160"
+                                    }
+                                },
+                                {
+                                    "authorName": {
+                                        "typeName": "authorName",
+                                        "multiple": false,
+                                        "typeClass": "primitive",
+                                        "value": "Mahi, Abu Bakar Siddique"
+                                    },
+                                    "authorAffiliation": {
+                                        "typeName": "authorAffiliation",
+                                        "multiple": false,
+                                        "typeClass": "primitive",
+                                        "value": "University of Asia Pacific"
+                                    },
+                                    "authorIdentifierScheme": {
+                                        "typeName": "authorIdentifierScheme",
+                                        "multiple": false,
+                                        "typeClass": "controlledVocabulary",
+                                        "value": "ORCID"
+                                    },
+                                    "authorIdentifier": {
+                                        "typeName": "authorIdentifier",
+                                        "multiple": false,
+                                        "typeClass": "primitive",
+                                        "value": "0009-0002-8696-0469"
+                                    }
+                                },
+                                {
+                                    "authorName": {
+                                        "typeName": "authorName",
+                                        "multiple": false,
+                                        "typeClass": "primitive",
+                                        "value": "Mistry, Durjoy"
+                                    },
+                                    "authorAffiliation": {
+                                        "typeName": "authorAffiliation",
+                                        "multiple": false,
+                                        "typeClass": "primitive",
+                                        "value": "University of Asia Pacific"
+                                    },
+                                    "authorIdentifierScheme": {
+                                        "typeName": "authorIdentifierScheme",
+                                        "multiple": false,
+                                        "typeClass": "controlledVocabulary",
+                                        "value": "ORCID"
+                                    },
+                                    "authorIdentifier": {
+                                        "typeName": "authorIdentifier",
+                                        "multiple": false,
+                                        "typeClass": "primitive",
+                                        "value": "0009-0003-8753-3714"
+                                    }
+                                },
+                                {
+                                    "authorName": {
+                                        "typeName": "authorName",
+                                        "multiple": false,
+                                        "typeClass": "primitive",
+                                        "value": "Masud, Shah Murtaza Rashid Al"
+                                    },
+                                    "authorAffiliation": {
+                                        "typeName": "authorAffiliation",
+                                        "multiple": false,
+                                        "typeClass": "primitive",
+                                        "value": "University of Asia Pacific"
+                                    },
+                                    "authorIdentifierScheme": {
+                                        "typeName": "authorIdentifierScheme",
+                                        "multiple": false,
+                                        "typeClass": "controlledVocabulary",
+                                        "value": "ORCID"
+                                    },
+                                    "authorIdentifier": {
+                                        "typeName": "authorIdentifier",
+                                        "multiple": false,
+                                        "typeClass": "primitive",
+                                        "value": "0000-0002-2467-1525"
+                                    }
+                                },
+                                {
+                                    "authorName": {
+                                        "typeName": "authorName",
+                                        "multiple": false,
+                                        "typeClass": "primitive",
+                                        "value": "Saha, Aloke Kumar"
+                                    },
+                                    "authorAffiliation": {
+                                        "typeName": "authorAffiliation",
+                                        "multiple": false,
+                                        "typeClass": "primitive",
+                                        "value": "University of Asia Pacific"
+                                    },
+                                    "authorIdentifierScheme": {
+                                        "typeName": "authorIdentifierScheme",
+                                        "multiple": false,
+                                        "typeClass": "controlledVocabulary",
+                                        "value": "ORCID"
+                                    },
+                                    "authorIdentifier": {
+                                        "typeName": "authorIdentifier",
+                                        "multiple": false,
+                                        "typeClass": "primitive",
+                                        "value": "0000-0001-7497-4041"
+                                    }
+                                },
+                                {
+                                    "authorName": {
+                                        "typeName": "authorName",
+                                        "multiple": false,
+                                        "typeClass": "primitive",
+                                        "value": "Rahman, Rashik"
+                                    },
+                                    "authorAffiliation": {
+                                        "typeName": "authorAffiliation",
+                                        "multiple": false,
+                                        "typeClass": "primitive",
+                                        "value": "University of Calgary"
+                                    },
+                                    "authorIdentifierScheme": {
+                                        "typeName": "authorIdentifierScheme",
+                                        "multiple": false,
+                                        "typeClass": "controlledVocabulary",
+                                        "value": "ORCID"
+                                    },
+                                    "authorIdentifier": {
+                                        "typeName": "authorIdentifier",
+                                        "multiple": false,
+                                        "typeClass": "primitive",
+                                        "value": "0000-0003-3031-9736"
+                                    }
+                                },
+                                {
+                                    "authorName": {
+                                        "typeName": "authorName",
+                                        "multiple": false,
+                                        "typeClass": "primitive",
+                                        "value": "Islam, Md. Rajibul"
+                                    },
+                                    "authorAffiliation": {
+                                        "typeName": "authorAffiliation",
+                                        "multiple": false,
+                                        "typeClass": "primitive",
+                                        "value": "The Hong Kong Polytechnic University"
+                                    }
+                                }
+                            ]
+                        },
+                        {
+                            "typeName": "datasetContact",
+                            "multiple": true,
+                            "typeClass": "compound",
+                            "value": [
+                                {
+                                    "datasetContactName": {
+                                        "typeName": "datasetContactName",
+                                        "multiple": false,
+                                        "typeClass": "primitive",
+                                        "value": "Rahman, Rashik"
+                                    },
+                                    "datasetContactAffiliation": {
+                                        "typeName": "datasetContactAffiliation",
+                                        "multiple": false,
+                                        "typeClass": "primitive",
+                                        "value": "University of Calgary"
+                                    },
+                                    "datasetContactEmail": {
+                                        "typeName": "datasetContactEmail",
+                                        "multiple": false,
+                                        "typeClass": "primitive",
+                                        "value": "rashik.rahman@ucalgary.ca"
+                                    }
+                                },
+                                {
+                                    "datasetContactName": {
+                                        "typeName": "datasetContactName",
+                                        "multiple": false,
+                                        "typeClass": "primitive",
+                                        "value": "Islam, Md. Rajibul"
+                                    },
+                                    "datasetContactAffiliation": {
+                                        "typeName": "datasetContactAffiliation",
+                                        "multiple": false,
+                                        "typeClass": "primitive",
+                                        "value": "The Hong Kong Polytechnic University"
+                                    },
+                                    "datasetContactEmail": {
+                                        "typeName": "datasetContactEmail",
+                                        "multiple": false,
+                                        "typeClass": "primitive",
+                                        "value": "mdrajibul.islam@polyu.edu.hk"
+                                    }
+                                }
+                            ]
+                        },
+                        {
+                            "typeName": "dsDescription",
+                            "multiple": true,
+                            "typeClass": "compound",
+                            "value": [
+                                {
+                                    "dsDescriptionValue": {
+                                        "typeName": "dsDescriptionValue",
+                                        "multiple": false,
+                                        "typeClass": "primitive",
+                                        "value": "In this paper, an exhaustive video dataset categorized as fall and no-fall videos is presented, which was compiled for the specific purpose of fall detection research. The dataset comprises three fundamental classifications of falls, namely those originating from a standing position, bed, or chair. After being initially acquired in unprocessed form, these videos underwent subsequent processing to generate seminal videos, which were presented with and without a black backdrop.\nThe dataset was obtained from voluntary participants through the use of handheld devices (e.g., digital cameras or mobile phones), which ensured ethical compliance and informed assent. The dataset provides a substantial asset for the progression of fall detection algorithms, serving as a resilient framework for the development and evaluation of such algorithms. \nThe implementation of fall detection systems is critical, especially in situations involving elderly individuals who occur during medical emergencies that lead to falls and require immediate assistance, or when individuals are solitary and unable to restore their balance after falling. By utilizing this dataset, scientists have the opportunity to investigate a wide range of methodologies, such as deep learning and computer vision, in order to develop and enhance fall detection systems. This video dataset has the potential to contribute to the development of fall detection technology, thereby improving safety protocols for vulnerable populations, due to its availability to researchers."
+                                    },
+                                    "dsDescriptionDate": {
+                                        "typeName": "dsDescriptionDate",
+                                        "multiple": false,
+                                        "typeClass": "primitive",
+                                        "value": "2024-03-10"
+                                    }
+                                }
+                            ]
+                        },
+                        {
+                            "typeName": "subject",
+                            "multiple": true,
+                            "typeClass": "controlledVocabulary",
+                            "value": [
+                                "Computer and Information Science"
+                            ]
+                        },
+                        {
+                            "typeName": "keyword",
+                            "multiple": true,
+                            "typeClass": "compound",
+                            "value": [
+                                {
+                                    "keywordValue": {
+                                        "typeName": "keywordValue",
+                                        "multiple": false,
+                                        "typeClass": "primitive",
+                                        "value": "Fall Detection, Video Analysis, Fall Recognition, Human Fall, Machine Learning, Computer Vision, Deep Learning, Video Dataset"
+                                    }
+                                }
+                            ]
+                        },
+                        {
+                            "typeName": "language",
+                            "multiple": true,
+                            "typeClass": "controlledVocabulary",
+                            "value": [
+                                "English"
+                            ]
+                        },
+                        {
+                            "typeName": "productionDate",
+                            "multiple": false,
+                            "typeClass": "primitive",
+                            "value": "2024-01-10"
+                        },
+                        {
+                            "typeName": "productionPlace",
+                            "multiple": true,
+                            "typeClass": "primitive",
+                            "value": [
+                                "Dhaka, Bangladesh"
+                            ]
+                        },
+                        {
+                            "typeName": "contributor",
+                            "multiple": true,
+                            "typeClass": "compound",
+                            "value": [
+                                {
+                                    "contributorType": {
+                                        "typeName": "contributorType",
+                                        "multiple": false,
+                                        "typeClass": "controlledVocabulary",
+                                        "value": "Data Collector"
+                                    },
+                                    "contributorName": {
+                                        "typeName": "contributorName",
+                                        "multiple": false,
+                                        "typeClass": "primitive",
+                                        "value": "Mahi, Abu Bakar Siddique"
+                                    }
+                                },
+                                {
+                                    "contributorType": {
+                                        "typeName": "contributorType",
+                                        "multiple": false,
+                                        "typeClass": "controlledVocabulary",
+                                        "value": "Data Curator"
+                                    },
+                                    "contributorName": {
+                                        "typeName": "contributorName",
+                                        "multiple": false,
+                                        "typeClass": "primitive",
+                                        "value": "Mahi, Abu Bakar Siddique"
+                                    }
+                                },
+                                {
+                                    "contributorType": {
+                                        "typeName": "contributorType",
+                                        "multiple": false,
+                                        "typeClass": "controlledVocabulary",
+                                        "value": "Data Manager"
+                                    },
+                                    "contributorName": {
+                                        "typeName": "contributorName",
+                                        "multiple": false,
+                                        "typeClass": "primitive",
+                                        "value": "Rahman, Nakiba Nuren"
+                                    }
+                                },
+                                {
+                                    "contributorType": {
+                                        "typeName": "contributorType",
+                                        "multiple": false,
+                                        "typeClass": "controlledVocabulary",
+                                        "value": "Editor"
+                                    },
+                                    "contributorName": {
+                                        "typeName": "contributorName",
+                                        "multiple": false,
+                                        "typeClass": "primitive",
+                                        "value": "Rahman, Nakiba Nuren"
+                                    }
+                                },
+                                {
+                                    "contributorType": {
+                                        "typeName": "contributorType",
+                                        "multiple": false,
+                                        "typeClass": "controlledVocabulary",
+                                        "value": "Editor"
+                                    },
+                                    "contributorName": {
+                                        "typeName": "contributorName",
+                                        "multiple": false,
+                                        "typeClass": "primitive",
+                                        "value": "Mistry, Durjoy"
+                                    }
+                                },
+                                {
+                                    "contributorType": {
+                                        "typeName": "contributorType",
+                                        "multiple": false,
+                                        "typeClass": "controlledVocabulary",
+                                        "value": "Hosting Institution"
+                                    },
+                                    "contributorName": {
+                                        "typeName": "contributorName",
+                                        "multiple": false,
+                                        "typeClass": "primitive",
+                                        "value": "University of Asia Pacific"
+                                    }
+                                },
+                                {
+                                    "contributorType": {
+                                        "typeName": "contributorType",
+                                        "multiple": false,
+                                        "typeClass": "controlledVocabulary",
+                                        "value": "Project Leader"
+                                    },
+                                    "contributorName": {
+                                        "typeName": "contributorName",
+                                        "multiple": false,
+                                        "typeClass": "primitive",
+                                        "value": "Rahman, Rashik"
+                                    }
+                                },
+                                {
+                                    "contributorType": {
+                                        "typeName": "contributorType",
+                                        "multiple": false,
+                                        "typeClass": "controlledVocabulary",
+                                        "value": "Project Manager"
+                                    },
+                                    "contributorName": {
+                                        "typeName": "contributorName",
+                                        "multiple": false,
+                                        "typeClass": "primitive",
+                                        "value": "Rahman, Rashik"
+                                    }
+                                },
+                                {
+                                    "contributorType": {
+                                        "typeName": "contributorType",
+                                        "multiple": false,
+                                        "typeClass": "controlledVocabulary",
+                                        "value": "Project Manager"
+                                    },
+                                    "contributorName": {
+                                        "typeName": "contributorName",
+                                        "multiple": false,
+                                        "typeClass": "primitive",
+                                        "value": "Mistry, Durjoy"
+                                    }
+                                },
+                                {
+                                    "contributorType": {
+                                        "typeName": "contributorType",
+                                        "multiple": false,
+                                        "typeClass": "controlledVocabulary",
+                                        "value": "Researcher"
+                                    },
+                                    "contributorName": {
+                                        "typeName": "contributorName",
+                                        "multiple": false,
+                                        "typeClass": "primitive",
+                                        "value": "Rahman, Nakiba Nuren"
+                                    }
+                                },
+                                {
+                                    "contributorType": {
+                                        "typeName": "contributorType",
+                                        "multiple": false,
+                                        "typeClass": "controlledVocabulary",
+                                        "value": "Researcher"
+                                    },
+                                    "contributorName": {
+                                        "typeName": "contributorName",
+                                        "multiple": false,
+                                        "typeClass": "primitive",
+                                        "value": "Mahi, Abu Bakar Siddique"
+                                    }
+                                },
+                                {
+                                    "contributorType": {
+                                        "typeName": "contributorType",
+                                        "multiple": false,
+                                        "typeClass": "controlledVocabulary",
+                                        "value": "Supervisor"
+                                    },
+                                    "contributorName": {
+                                        "typeName": "contributorName",
+                                        "multiple": false,
+                                        "typeClass": "primitive",
+                                        "value": "Masud, Shah Murtaza Rashid Al"
+                                    }
+                                },
+                                {
+                                    "contributorType": {
+                                        "typeName": "contributorType",
+                                        "multiple": false,
+                                        "typeClass": "controlledVocabulary",
+                                        "value": "Supervisor"
+                                    },
+                                    "contributorName": {
+                                        "typeName": "contributorName",
+                                        "multiple": false,
+                                        "typeClass": "primitive",
+                                        "value": "Saha, Aloke Kumar"
+                                    }
+                                },
+                                {
+                                    "contributorType": {
+                                        "typeName": "contributorType",
+                                        "multiple": false,
+                                        "typeClass": "controlledVocabulary",
+                                        "value": "Supervisor"
+                                    },
+                                    "contributorName": {
+                                        "typeName": "contributorName",
+                                        "multiple": false,
+                                        "typeClass": "primitive",
+                                        "value": "Islam, Md. Rajibul"
+                                    }
+                                }
+                            ]
+                        },
+                        {
+                            "typeName": "distributor",
+                            "multiple": true,
+                            "typeClass": "compound",
+                            "value": [
+                                {
+                                    "distributorName": {
+                                        "typeName": "distributorName",
+                                        "multiple": false,
+                                        "typeClass": "primitive",
+                                        "value": "Rahman, Nakiba Nuren"
+                                    },
+                                    "distributorAffiliation": {
+                                        "typeName": "distributorAffiliation",
+                                        "multiple": false,
+                                        "typeClass": "primitive",
+                                        "value": "University of Asia Pacific"
+                                    }
+                                }
+                            ]
+                        },
+                        {
+                            "typeName": "depositor",
+                            "multiple": false,
+                            "typeClass": "primitive",
+                            "value": "Mahi, Abu Bakar Siddique"
+                        },
+                        {
+                            "typeName": "dateOfDeposit",
+                            "multiple": false,
+                            "typeClass": "primitive",
+                            "value": "2024-01-24"
+                        },
+                        {
+                            "typeName": "dateOfCollection",
+                            "multiple": true,
+                            "typeClass": "compound",
+                            "value": [
+                                {
+                                    "dateOfCollectionStart": {
+                                        "typeName": "dateOfCollectionStart",
+                                        "multiple": false,
+                                        "typeClass": "primitive",
+                                        "value": "2024-09-01"
+                                    },
+                                    "dateOfCollectionEnd": {
+                                        "typeName": "dateOfCollectionEnd",
+                                        "multiple": false,
+                                        "typeClass": "primitive",
+                                        "value": "2024-01-10"
+                                    }
+                                }
+                            ]
+                        },
+                        {
+                            "typeName": "kindOfData",
+                            "multiple": true,
+                            "typeClass": "primitive",
+                            "value": [
+                                "Video"
+                            ]
+                        }
+                    ]
+                }
+            },
+            "files": [
+                {
+                    "label": "f_mask_b_1_keypoints_csv.rar",
+                    "restricted": false,
+                    "directoryLabel": "Fall Detection Video Dataset/Fall/Bed/Mask Video",
+                    "version": 1,
+                    "datasetVersionId": 435976,
+                    "dataFile": {
+                        "id": 10857218,
+                        "persistentId": "",
+                        "filename": "f_mask_b_1_keypoints_csv.rar",
+                        "contentType": "application/x-compressed",
+                        "friendlyType": "Compressed Archive",
+                        "filesize": 12837088,
+                        "storageIdentifier": "s3://dvn-cloud:194c6130fbc-edb6f6446cfa",
+                        "rootDataFileId": -1,
+                        "md5": "bcf3e6be37168ce9a6e1582046a25d28",
+                        "checksum": {
+                            "type": "MD5",
+                            "value": "bcf3e6be37168ce9a6e1582046a25d28"
+                        },
+                        "tabularData": false,
+                        "creationDate": "2025-02-02",
+                        "publicationDate": "2025-02-02",
+                        "directoryLabel": "Fall Detection Video Dataset/Fall/Bed/Mask Video",
+                        "lastUpdateTime": "2025-02-02T10:32:32Z",
+                        "fileAccessRequest": true
+                    }
+                },
+                {
+                    "label": "f_mask_b_1.rar",
+                    "restricted": false,
+                    "directoryLabel": "Fall Detection Video Dataset/Fall/Bed/Mask Video",
+                    "version": 1,
+                    "datasetVersionId": 435976,
+                    "dataFile": {
+                        "id": 8138619,
+                        "persistentId": "",
+                        "filename": "f_mask_b_1.rar",
+                        "contentType": "application/x-rar-compressed",
+                        "friendlyType": "RAR Archive",
+                        "filesize": 1666034724,
+                        "storageIdentifier": "s3://dvn-cloud:18d421c66b0-6c02fc6ceccc",
+                        "rootDataFileId": -1,
+                        "md5": "763d4e4c2c7d60b2c45fc61646559cc9",
+                        "checksum": {
+                            "type": "MD5",
+                            "value": "763d4e4c2c7d60b2c45fc61646559cc9"
+                        },
+                        "tabularData": false,
+                        "creationDate": "2024-01-25",
+                        "publicationDate": "2024-03-10",
+                        "directoryLabel": "Fall Detection Video Dataset/Fall/Bed/Mask Video",
+                        "lastUpdateTime": "2025-02-02T10:32:32Z",
+                        "fileAccessRequest": true
+                    }
+                },
+                {
+                    "label": "f_mask_b_2_keypoints_csv.rar",
+                    "restricted": false,
+                    "directoryLabel": "Fall Detection Video Dataset/Fall/Bed/Mask Video",
+                    "version": 1,
+                    "datasetVersionId": 435976,
+                    "dataFile": {
+                        "id": 10857222,
+                        "persistentId": "",
+                        "filename": "f_mask_b_2_keypoints_csv.rar",
+                        "contentType": "application/x-compressed",
+                        "friendlyType": "Compressed Archive",
+                        "filesize": 18059110,
+                        "storageIdentifier": "s3://dvn-cloud:194c616e266-a602e4ed74ac",
+                        "rootDataFileId": -1,
+                        "md5": "d1782f922e49666adc736d755de0f133",
+                        "checksum": {
+                            "type": "MD5",
+                            "value": "d1782f922e49666adc736d755de0f133"
+                        },
+                        "tabularData": false,
+                        "creationDate": "2025-02-02",
+                        "publicationDate": "2025-02-02",
+                        "directoryLabel": "Fall Detection Video Dataset/Fall/Bed/Mask Video",
+                        "lastUpdateTime": "2025-02-02T10:32:32Z",
+                        "fileAccessRequest": true
+                    }
+                },
+                {
+                    "label": "f_mask_b_2.rar",
+                    "restricted": false,
+                    "directoryLabel": "Fall Detection Video Dataset/Fall/Bed/Mask Video",
+                    "version": 1,
+                    "datasetVersionId": 435976,
+                    "dataFile": {
+                        "id": 8138620,
+                        "persistentId": "",
+                        "filename": "f_mask_b_2.rar",
+                        "contentType": "application/x-rar-compressed",
+                        "friendlyType": "RAR Archive",
+                        "filesize": 2564730657,
+                        "storageIdentifier": "s3://dvn-cloud:18d42270a19-e9124335aa21",
+                        "rootDataFileId": -1,
+                        "md5": "2e8a885ce5daf05225462595b8db4c9f",
+                        "checksum": {
+                            "type": "MD5",
+                            "value": "2e8a885ce5daf05225462595b8db4c9f"
+                        },
+                        "tabularData": false,
+                        "creationDate": "2024-01-25",
+                        "publicationDate": "2024-03-10",
+                        "directoryLabel": "Fall Detection Video Dataset/Fall/Bed/Mask Video",
+                        "lastUpdateTime": "2025-02-02T10:32:32Z",
+                        "fileAccessRequest": true
+                    }
+                },
+                {
+                    "label": "f_mask_b_3_keypoints_csv.rar",
+                    "restricted": false,
+                    "directoryLabel": "Fall Detection Video Dataset/Fall/Bed/Mask Video",
+                    "version": 1,
+                    "datasetVersionId": 435976,
+                    "dataFile": {
+                        "id": 10857223,
+                        "persistentId": "",
+                        "filename": "f_mask_b_3_keypoints_csv.rar",
+                        "contentType": "application/x-compressed",
+                        "friendlyType": "Compressed Archive",
+                        "filesize": 8413153,
+                        "storageIdentifier": "s3://dvn-cloud:194c618106c-13c2fea093d8",
+                        "rootDataFileId": -1,
+                        "md5": "f19fb2eab7716b3db6ee1479ee980a74",
+                        "checksum": {
+                            "type": "MD5",
+                            "value": "f19fb2eab7716b3db6ee1479ee980a74"
+                        },
+                        "tabularData": false,
+                        "creationDate": "2025-02-02",
+                        "publicationDate": "2025-02-02",
+                        "directoryLabel": "Fall Detection Video Dataset/Fall/Bed/Mask Video",
+                        "lastUpdateTime": "2025-02-02T10:32:32Z",
+                        "fileAccessRequest": true
+                    }
+                },
+                {
+                    "label": "f_mask_b_3.rar",
+                    "restricted": false,
+                    "directoryLabel": "Fall Detection Video Dataset/Fall/Bed/Mask Video",
+                    "version": 1,
+                    "datasetVersionId": 435976,
+                    "dataFile": {
+                        "id": 8138613,
+                        "persistentId": "",
+                        "filename": "f_mask_b_3.rar",
+                        "contentType": "application/x-rar-compressed",
+                        "friendlyType": "RAR Archive",
+                        "filesize": 838379474,
+                        "storageIdentifier": "s3://dvn-cloud:18d420da74d-59a757a5fc3f",
+                        "rootDataFileId": -1,
+                        "md5": "14d4a56ff1049451367dec2f3ffcc7a2",
+                        "checksum": {
+                            "type": "MD5",
+                            "value": "14d4a56ff1049451367dec2f3ffcc7a2"
+                        },
+                        "tabularData": false,
+                        "creationDate": "2024-01-25",
+                        "publicationDate": "2024-03-10",
+                        "directoryLabel": "Fall Detection Video Dataset/Fall/Bed/Mask Video",
+                        "lastUpdateTime": "2025-02-02T10:32:32Z",
+                        "fileAccessRequest": true
+                    }
+                },
+                {
+                    "label": "f_mask_b_4_keypoints_csv.rar",
+                    "restricted": false,
+                    "directoryLabel": "Fall Detection Video Dataset/Fall/Bed/Mask Video",
+                    "version": 1,
+                    "datasetVersionId": 435976,
+                    "dataFile": {
+                        "id": 10857224,
+                        "persistentId": "",
+                        "filename": "f_mask_b_4_keypoints_csv.rar",
+                        "contentType": "application/x-compressed",
+                        "friendlyType": "Compressed Archive",
+                        "filesize": 13352626,
+                        "storageIdentifier": "s3://dvn-cloud:194c61afa3c-42ce4a85e5ef",
+                        "rootDataFileId": -1,
+                        "md5": "2725051f5a366e1db42337d12c047214",
+                        "checksum": {
+                            "type": "MD5",
+                            "value": "2725051f5a366e1db42337d12c047214"
+                        },
+                        "tabularData": false,
+                        "creationDate": "2025-02-02",
+                        "publicationDate": "2025-02-02",
+                        "directoryLabel": "Fall Detection Video Dataset/Fall/Bed/Mask Video",
+                        "lastUpdateTime": "2025-02-02T10:32:32Z",
+                        "fileAccessRequest": true
+                    }
+                },
+                {
+                    "label": "f_mask_b_4.rar",
+                    "restricted": false,
+                    "directoryLabel": "Fall Detection Video Dataset/Fall/Bed/Mask Video",
+                    "version": 1,
+                    "datasetVersionId": 435976,
+                    "dataFile": {
+                        "id": 8138621,
+                        "persistentId": "",
+                        "filename": "f_mask_b_4.rar",
+                        "contentType": "application/x-rar-compressed",
+                        "friendlyType": "RAR Archive",
+                        "filesize": 1579174413,
+                        "storageIdentifier": "s3://dvn-cloud:18d422e9834-dd271ddf3906",
+                        "rootDataFileId": -1,
+                        "md5": "f95c08c5dcea58e457b531f695218ee2",
+                        "checksum": {
+                            "type": "MD5",
+                            "value": "f95c08c5dcea58e457b531f695218ee2"
+                        },
+                        "tabularData": false,
+                        "creationDate": "2024-01-25",
+                        "publicationDate": "2024-03-10",
+                        "directoryLabel": "Fall Detection Video Dataset/Fall/Bed/Mask Video",
+                        "lastUpdateTime": "2025-02-02T10:32:32Z",
+                        "fileAccessRequest": true
+                    }
+                },
+                {
+                    "label": "f_mask_c_1_keypoints_csv.rar",
+                    "restricted": false,
+                    "directoryLabel": "Fall Detection Video Dataset/Fall/Chair/Mask Video",
+                    "version": 1,
+                    "datasetVersionId": 435976,
+                    "dataFile": {
+                        "id": 10857225,
+                        "persistentId": "",
+                        "filename": "f_mask_c_1_keypoints_csv.rar",
+                        "contentType": "application/x-compressed",
+                        "friendlyType": "Compressed Archive",
+                        "filesize": 13583246,
+                        "storageIdentifier": "s3://dvn-cloud:194c61cd077-5af360947ace",
+                        "rootDataFileId": -1,
+                        "md5": "7a8b3866be0fc62c94d7f94cdbcb3406",
+                        "checksum": {
+                            "type": "MD5",
+                            "value": "7a8b3866be0fc62c94d7f94cdbcb3406"
+                        },
+                        "tabularData": false,
+                        "creationDate": "2025-02-02",
+                        "publicationDate": "2025-02-02",
+                        "directoryLabel": "Fall Detection Video Dataset/Fall/Chair/Mask Video",
+                        "lastUpdateTime": "2025-02-02T10:32:32Z",
+                        "fileAccessRequest": true
+                    }
+                },
+                {
+                    "label": "f_mask_c_1.rar",
+                    "restricted": false,
+                    "directoryLabel": "Fall Detection Video Dataset/Fall/Chair/Mask Video",
+                    "version": 1,
+                    "datasetVersionId": 435976,
+                    "dataFile": {
+                        "id": 8138625,
+                        "persistentId": "",
+                        "filename": "f_mask_c_1.rar",
+                        "contentType": "application/x-rar-compressed",
+                        "friendlyType": "RAR Archive",
+                        "filesize": 1210574393,
+                        "storageIdentifier": "s3://dvn-cloud:18d42430d23-0b4626d73f54",
+                        "rootDataFileId": -1,
+                        "md5": "ebf0d4c6352dcd0f1fd8f229210ec29f",
+                        "checksum": {
+                            "type": "MD5",
+                            "value": "ebf0d4c6352dcd0f1fd8f229210ec29f"
+                        },
+                        "tabularData": false,
+                        "creationDate": "2024-01-25",
+                        "publicationDate": "2024-03-10",
+                        "directoryLabel": "Fall Detection Video Dataset/Fall/Chair/Mask Video",
+                        "lastUpdateTime": "2025-02-02T10:32:32Z",
+                        "fileAccessRequest": true
+                    }
+                },
+                {
+                    "label": "f_mask_c_2_keypoints_csv.rar",
+                    "restricted": false,
+                    "directoryLabel": "Fall Detection Video Dataset/Fall/Chair/Mask Video",
+                    "version": 1,
+                    "datasetVersionId": 435976,
+                    "dataFile": {
+                        "id": 10857226,
+                        "persistentId": "",
+                        "filename": "f_mask_c_2_keypoints_csv.rar",
+                        "contentType": "application/x-compressed",
+                        "friendlyType": "Compressed Archive",
+                        "filesize": 21047610,
+                        "storageIdentifier": "s3://dvn-cloud:194c61e89bf-acf0ee870cdc",
+                        "rootDataFileId": -1,
+                        "md5": "8fd6673b2cfe7add805a8aca84abc095",
+                        "checksum": {
+                            "type": "MD5",
+                            "value": "8fd6673b2cfe7add805a8aca84abc095"
+                        },
+                        "tabularData": false,
+                        "creationDate": "2025-02-02",
+                        "publicationDate": "2025-02-02",
+                        "directoryLabel": "Fall Detection Video Dataset/Fall/Chair/Mask Video",
+                        "lastUpdateTime": "2025-02-02T10:32:32Z",
+                        "fileAccessRequest": true
+                    }
+                },
+                {
+                    "label": "f_mask_c_2.rar",
+                    "restricted": false,
+                    "directoryLabel": "Fall Detection Video Dataset/Fall/Chair/Mask Video",
+                    "version": 1,
+                    "datasetVersionId": 435976,
+                    "dataFile": {
+                        "id": 8138629,
+                        "persistentId": "",
+                        "filename": "f_mask_c_2.rar",
+                        "contentType": "application/x-rar-compressed",
+                        "friendlyType": "RAR Archive",
+                        "filesize": 2119533272,
+                        "storageIdentifier": "s3://dvn-cloud:18d424b5156-0c45cccb7cbd",
+                        "rootDataFileId": -1,
+                        "md5": "a288d1aa9c5528319fcf83833d6d914a",
+                        "checksum": {
+                            "type": "MD5",
+                            "value": "a288d1aa9c5528319fcf83833d6d914a"
+                        },
+                        "tabularData": false,
+                        "creationDate": "2024-01-25",
+                        "publicationDate": "2024-03-10",
+                        "directoryLabel": "Fall Detection Video Dataset/Fall/Chair/Mask Video",
+                        "lastUpdateTime": "2025-02-02T10:32:32Z",
+                        "fileAccessRequest": true
+                    }
+                },
+                {
+                    "label": "f_mask_c_3_keypoints_csv.rar",
+                    "restricted": false,
+                    "directoryLabel": "Fall Detection Video Dataset/Fall/Chair/Mask Video",
+                    "version": 1,
+                    "datasetVersionId": 435976,
+                    "dataFile": {
+                        "id": 10857227,
+                        "persistentId": "",
+                        "filename": "f_mask_c_3_keypoints_csv.rar",
+                        "contentType": "application/x-compressed",
+                        "friendlyType": "Compressed Archive",
+                        "filesize": 15094889,
+                        "storageIdentifier": "s3://dvn-cloud:194c61f83ca-c2bf4683ed01",
+                        "rootDataFileId": -1,
+                        "md5": "4a445b2da01cde8c6205129ebaf1d73e",
+                        "checksum": {
+                            "type": "MD5",
+                            "value": "4a445b2da01cde8c6205129ebaf1d73e"
+                        },
+                        "tabularData": false,
+                        "creationDate": "2025-02-02",
+                        "publicationDate": "2025-02-02",
+                        "directoryLabel": "Fall Detection Video Dataset/Fall/Chair/Mask Video",
+                        "lastUpdateTime": "2025-02-02T10:32:32Z",
+                        "fileAccessRequest": true
+                    }
+                },
+                {
+                    "label": "f_mask_c_3.rar",
+                    "restricted": false,
+                    "directoryLabel": "Fall Detection Video Dataset/Fall/Chair/Mask Video",
+                    "version": 1,
+                    "datasetVersionId": 435976,
+                    "dataFile": {
+                        "id": 8138936,
+                        "persistentId": "",
+                        "filename": "f_mask_c_3.rar",
+                        "contentType": "application/x-rar-compressed",
+                        "friendlyType": "RAR Archive",
+                        "filesize": 1494579463,
+                        "storageIdentifier": "s3://dvn-cloud:18d44373aab-604ec0203865",
+                        "rootDataFileId": -1,
+                        "md5": "63fe0d154fc6b692820e556122c5daa5",
+                        "checksum": {
+                            "type": "MD5",
+                            "value": "63fe0d154fc6b692820e556122c5daa5"
+                        },
+                        "tabularData": false,
+                        "creationDate": "2024-01-26",
+                        "publicationDate": "2024-03-10",
+                        "directoryLabel": "Fall Detection Video Dataset/Fall/Chair/Mask Video",
+                        "lastUpdateTime": "2025-02-02T10:32:32Z",
+                        "fileAccessRequest": true
+                    }
+                },
+                {
+                    "label": "f_mask_s_1_keypoints_csv.rar",
+                    "restricted": false,
+                    "directoryLabel": "Fall Detection Video Dataset/Fall/Stand/Mask Video",
+                    "version": 1,
+                    "datasetVersionId": 435976,
+                    "dataFile": {
+                        "id": 10857228,
+                        "persistentId": "",
+                        "filename": "f_mask_s_1_keypoints_csv.rar",
+                        "contentType": "application/x-compressed",
+                        "friendlyType": "Compressed Archive",
+                        "filesize": 15882411,
+                        "storageIdentifier": "s3://dvn-cloud:194c622c916-8df9046fee3d",
+                        "rootDataFileId": -1,
+                        "md5": "9eeff126db31db1ab3cf66b595565856",
+                        "checksum": {
+                            "type": "MD5",
+                            "value": "9eeff126db31db1ab3cf66b595565856"
+                        },
+                        "tabularData": false,
+                        "creationDate": "2025-02-02",
+                        "publicationDate": "2025-02-02",
+                        "directoryLabel": "Fall Detection Video Dataset/Fall/Stand/Mask Video",
+                        "lastUpdateTime": "2025-02-02T10:32:32Z",
+                        "fileAccessRequest": true
+                    }
+                },
+                {
+                    "label": "f_mask_s_1.rar",
+                    "restricted": false,
+                    "directoryLabel": "Fall Detection Video Dataset/Fall/Stand/Mask Video",
+                    "version": 1,
+                    "datasetVersionId": 435976,
+                    "dataFile": {
+                        "id": 8138939,
+                        "persistentId": "",
+                        "filename": "f_mask_s_1.rar",
+                        "contentType": "application/x-rar-compressed",
+                        "friendlyType": "RAR Archive",
+                        "filesize": 1453890717,
+                        "storageIdentifier": "s3://dvn-cloud:18d4447132f-e5cf698cf314",
+                        "rootDataFileId": -1,
+                        "md5": "0e56f95f7d2e8498b10f5671ba8bc20b",
+                        "checksum": {
+                            "type": "MD5",
+                            "value": "0e56f95f7d2e8498b10f5671ba8bc20b"
+                        },
+                        "tabularData": false,
+                        "creationDate": "2024-01-26",
+                        "publicationDate": "2024-03-10",
+                        "directoryLabel": "Fall Detection Video Dataset/Fall/Stand/Mask Video",
+                        "lastUpdateTime": "2025-02-02T10:32:32Z",
+                        "fileAccessRequest": true
+                    }
+                },
+                {
+                    "label": "f_mask_s_2_keypoints_csv.rar",
+                    "restricted": false,
+                    "directoryLabel": "Fall Detection Video Dataset/Fall/Stand/Mask Video",
+                    "version": 1,
+                    "datasetVersionId": 435976,
+                    "dataFile": {
+                        "id": 10857229,
+                        "persistentId": "",
+                        "filename": "f_mask_s_2_keypoints_csv.rar",
+                        "contentType": "application/x-compressed",
+                        "friendlyType": "Compressed Archive",
+                        "filesize": 10802553,
+                        "storageIdentifier": "s3://dvn-cloud:194c623ec2d-6ff43d4cfd56",
+                        "rootDataFileId": -1,
+                        "md5": "c177b9a809232034ba61dc5a531c5e7a",
+                        "checksum": {
+                            "type": "MD5",
+                            "value": "c177b9a809232034ba61dc5a531c5e7a"
+                        },
+                        "tabularData": false,
+                        "creationDate": "2025-02-02",
+                        "publicationDate": "2025-02-02",
+                        "directoryLabel": "Fall Detection Video Dataset/Fall/Stand/Mask Video",
+                        "lastUpdateTime": "2025-02-02T10:32:32Z",
+                        "fileAccessRequest": true
+                    }
+                },
+                {
+                    "label": "f_mask_s_2.rar",
+                    "restricted": false,
+                    "directoryLabel": "Fall Detection Video Dataset/Fall/Stand/Mask Video",
+                    "version": 1,
+                    "datasetVersionId": 435976,
+                    "dataFile": {
+                        "id": 8138940,
+                        "persistentId": "",
+                        "filename": "f_mask_s_2.rar",
+                        "contentType": "application/x-rar-compressed",
+                        "friendlyType": "RAR Archive",
+                        "filesize": 967683897,
+                        "storageIdentifier": "s3://dvn-cloud:18d444afe93-3ab67bf79723",
+                        "rootDataFileId": -1,
+                        "md5": "e0ef49c403a8ea61406e9786186ecad7",
+                        "checksum": {
+                            "type": "MD5",
+                            "value": "e0ef49c403a8ea61406e9786186ecad7"
+                        },
+                        "tabularData": false,
+                        "creationDate": "2024-01-26",
+                        "publicationDate": "2024-03-10",
+                        "directoryLabel": "Fall Detection Video Dataset/Fall/Stand/Mask Video",
+                        "lastUpdateTime": "2025-02-02T10:32:32Z",
+                        "fileAccessRequest": true
+                    }
+                },
+                {
+                    "label": "f_mask_s_3_keypoints_csv.rar",
+                    "restricted": false,
+                    "directoryLabel": "Fall Detection Video Dataset/Fall/Stand/Mask Video",
+                    "version": 1,
+                    "datasetVersionId": 435976,
+                    "dataFile": {
+                        "id": 10857230,
+                        "persistentId": "",
+                        "filename": "f_mask_s_3_keypoints_csv.rar",
+                        "contentType": "application/x-compressed",
+                        "friendlyType": "Compressed Archive",
+                        "filesize": 22834848,
+                        "storageIdentifier": "s3://dvn-cloud:194c6255a58-908844a08fd5",
+                        "rootDataFileId": -1,
+                        "md5": "b009fce0831e659780d92aa75e23ed56",
+                        "checksum": {
+                            "type": "MD5",
+                            "value": "b009fce0831e659780d92aa75e23ed56"
+                        },
+                        "tabularData": false,
+                        "creationDate": "2025-02-02",
+                        "publicationDate": "2025-02-02",
+                        "directoryLabel": "Fall Detection Video Dataset/Fall/Stand/Mask Video",
+                        "lastUpdateTime": "2025-02-02T10:32:32Z",
+                        "fileAccessRequest": true
+                    }
+                },
+                {
+                    "label": "f_mask_s_3.rar",
+                    "restricted": false,
+                    "directoryLabel": "Fall Detection Video Dataset/Fall/Stand/Mask Video",
+                    "version": 1,
+                    "datasetVersionId": 435976,
+                    "dataFile": {
+                        "id": 8138938,
+                        "persistentId": "",
+                        "filename": "f_mask_s_3.rar",
+                        "contentType": "application/x-rar-compressed",
+                        "friendlyType": "RAR Archive",
+                        "filesize": 1883349554,
+                        "storageIdentifier": "s3://dvn-cloud:18d4441faf7-48ac4ba617cc",
+                        "rootDataFileId": -1,
+                        "md5": "af1550942454d3e20f498979a3b35645",
+                        "checksum": {
+                            "type": "MD5",
+                            "value": "af1550942454d3e20f498979a3b35645"
+                        },
+                        "tabularData": false,
+                        "creationDate": "2024-01-26",
+                        "publicationDate": "2024-03-10",
+                        "directoryLabel": "Fall Detection Video Dataset/Fall/Stand/Mask Video",
+                        "lastUpdateTime": "2025-02-02T10:32:32Z",
+                        "fileAccessRequest": true
+                    }
+                },
+                {
+                    "label": "f_raw_b_1.rar",
+                    "restricted": false,
+                    "directoryLabel": "Fall Detection Video Dataset/Fall/Bed/Raw Video",
+                    "version": 1,
+                    "datasetVersionId": 435976,
+                    "dataFile": {
+                        "id": 8138607,
+                        "persistentId": "",
+                        "filename": "f_raw_b_1.rar",
+                        "contentType": "application/x-rar-compressed",
+                        "friendlyType": "RAR Archive",
+                        "filesize": 602539218,
+                        "storageIdentifier": "s3://dvn-cloud:18d42021dfa-be972b1c412f",
+                        "rootDataFileId": -1,
+                        "md5": "04d7dbb909da1e95229d5cdf21ca8a09",
+                        "checksum": {
+                            "type": "MD5",
+                            "value": "04d7dbb909da1e95229d5cdf21ca8a09"
+                        },
+                        "tabularData": false,
+                        "creationDate": "2024-01-25",
+                        "publicationDate": "2024-03-10",
+                        "directoryLabel": "Fall Detection Video Dataset/Fall/Bed/Raw Video",
+                        "lastUpdateTime": "2025-02-02T10:32:32Z",
+                        "fileAccessRequest": true
+                    }
+                },
+                {
+                    "label": "f_raw_b_2.rar",
+                    "restricted": false,
+                    "directoryLabel": "Fall Detection Video Dataset/Fall/Bed/Raw Video",
+                    "version": 1,
+                    "datasetVersionId": 435976,
+                    "dataFile": {
+                        "id": 8138612,
+                        "persistentId": "",
+                        "filename": "f_raw_b_2.rar",
+                        "contentType": "application/x-rar-compressed",
+                        "friendlyType": "RAR Archive",
+                        "filesize": 1011602071,
+                        "storageIdentifier": "s3://dvn-cloud:18d42091af8-1186417cee3a",
+                        "rootDataFileId": -1,
+                        "md5": "1f731d03a5064451488c82697417410d",
+                        "checksum": {
+                            "type": "MD5",
+                            "value": "1f731d03a5064451488c82697417410d"
+                        },
+                        "tabularData": false,
+                        "creationDate": "2024-01-25",
+                        "publicationDate": "2024-03-10",
+                        "directoryLabel": "Fall Detection Video Dataset/Fall/Bed/Raw Video",
+                        "lastUpdateTime": "2025-02-02T10:32:32Z",
+                        "fileAccessRequest": true
+                    }
+                },
+                {
+                    "label": "f_raw_b_3.rar",
+                    "restricted": false,
+                    "directoryLabel": "Fall Detection Video Dataset/Fall/Bed/Raw Video",
+                    "version": 1,
+                    "datasetVersionId": 435976,
+                    "dataFile": {
+                        "id": 8138614,
+                        "persistentId": "",
+                        "filename": "f_raw_b_3.rar",
+                        "contentType": "application/x-rar-compressed",
+                        "friendlyType": "RAR Archive",
+                        "filesize": 461789981,
+                        "storageIdentifier": "s3://dvn-cloud:18d42117844-4b82b7c8f442",
+                        "rootDataFileId": -1,
+                        "md5": "323d738656d33463789c2ab33936ab4f",
+                        "checksum": {
+                            "type": "MD5",
+                            "value": "323d738656d33463789c2ab33936ab4f"
+                        },
+                        "tabularData": false,
+                        "creationDate": "2024-01-25",
+                        "publicationDate": "2024-03-10",
+                        "directoryLabel": "Fall Detection Video Dataset/Fall/Bed/Raw Video",
+                        "lastUpdateTime": "2025-02-02T10:32:32Z",
+                        "fileAccessRequest": true
+                    }
+                },
+                {
+                    "label": "f_raw_b_4.rar",
+                    "restricted": false,
+                    "directoryLabel": "Fall Detection Video Dataset/Fall/Bed/Raw Video",
+                    "version": 1,
+                    "datasetVersionId": 435976,
+                    "dataFile": {
+                        "id": 8138617,
+                        "persistentId": "",
+                        "filename": "f_raw_b_4.rar",
+                        "contentType": "application/x-rar-compressed",
+                        "friendlyType": "RAR Archive",
+                        "filesize": 706768714,
+                        "storageIdentifier": "s3://dvn-cloud:18d421558fb-09fbd1512809",
+                        "rootDataFileId": -1,
+                        "md5": "7aeb65842d8586e7eb78732d791cceff",
+                        "checksum": {
+                            "type": "MD5",
+                            "value": "7aeb65842d8586e7eb78732d791cceff"
+                        },
+                        "tabularData": false,
+                        "creationDate": "2024-01-25",
+                        "publicationDate": "2024-03-10",
+                        "directoryLabel": "Fall Detection Video Dataset/Fall/Bed/Raw Video",
+                        "lastUpdateTime": "2025-02-02T10:32:32Z",
+                        "fileAccessRequest": true
+                    }
+                },
+                {
+                    "label": "f_raw_c_1.rar",
+                    "restricted": false,
+                    "directoryLabel": "Fall Detection Video Dataset/Fall/Chair/Raw Video",
+                    "version": 1,
+                    "datasetVersionId": 435976,
+                    "dataFile": {
+                        "id": 8138622,
+                        "persistentId": "",
+                        "filename": "f_raw_c_1.rar",
+                        "contentType": "application/x-rar-compressed",
+                        "friendlyType": "RAR Archive",
+                        "filesize": 639123942,
+                        "storageIdentifier": "s3://dvn-cloud:18d4232eb0d-871a09402dfa",
+                        "rootDataFileId": -1,
+                        "md5": "cdda1329be88284d3bdcc43604416e10",
+                        "checksum": {
+                            "type": "MD5",
+                            "value": "cdda1329be88284d3bdcc43604416e10"
+                        },
+                        "tabularData": false,
+                        "creationDate": "2024-01-25",
+                        "publicationDate": "2024-03-10",
+                        "directoryLabel": "Fall Detection Video Dataset/Fall/Chair/Raw Video",
+                        "lastUpdateTime": "2025-02-02T10:32:32Z",
+                        "fileAccessRequest": true
+                    }
+                },
+                {
+                    "label": "f_raw_c_2.rar",
+                    "restricted": false,
+                    "directoryLabel": "Fall Detection Video Dataset/Fall/Chair/Raw Video",
+                    "version": 1,
+                    "datasetVersionId": 435976,
+                    "dataFile": {
+                        "id": 8138623,
+                        "persistentId": "",
+                        "filename": "f_raw_c_2.rar",
+                        "contentType": "application/x-rar-compressed",
+                        "friendlyType": "RAR Archive",
+                        "filesize": 1291046199,
+                        "storageIdentifier": "s3://dvn-cloud:18d42390045-c8ef2b1b23bc",
+                        "rootDataFileId": -1,
+                        "md5": "3ed3f7dc1917255b3989b2eb0d6807e7",
+                        "checksum": {
+                            "type": "MD5",
+                            "value": "3ed3f7dc1917255b3989b2eb0d6807e7"
+                        },
+                        "tabularData": false,
+                        "creationDate": "2024-01-25",
+                        "publicationDate": "2024-03-10",
+                        "directoryLabel": "Fall Detection Video Dataset/Fall/Chair/Raw Video",
+                        "lastUpdateTime": "2025-02-02T10:32:32Z",
+                        "fileAccessRequest": true
+                    }
+                },
+                {
+                    "label": "f_raw_c_3.rar",
+                    "restricted": false,
+                    "directoryLabel": "Fall Detection Video Dataset/Fall/Chair/Raw Video",
+                    "version": 1,
+                    "datasetVersionId": 435976,
+                    "dataFile": {
+                        "id": 8138624,
+                        "persistentId": "",
+                        "filename": "f_raw_c_3.rar",
+                        "contentType": "application/x-rar-compressed",
+                        "friendlyType": "RAR Archive",
+                        "filesize": 753186214,
+                        "storageIdentifier": "s3://dvn-cloud:18d423dd4c6-60de3f8c14e4",
+                        "rootDataFileId": -1,
+                        "md5": "f0903484f73495a865997f9bbe4078f2",
+                        "checksum": {
+                            "type": "MD5",
+                            "value": "f0903484f73495a865997f9bbe4078f2"
+                        },
+                        "tabularData": false,
+                        "creationDate": "2024-01-25",
+                        "publicationDate": "2024-03-10",
+                        "directoryLabel": "Fall Detection Video Dataset/Fall/Chair/Raw Video",
+                        "lastUpdateTime": "2025-02-02T10:32:32Z",
+                        "fileAccessRequest": true
+                    }
+                },
+                {
+                    "label": "f_raw_s_1.rar",
+                    "restricted": false,
+                    "directoryLabel": "Fall Detection Video Dataset/Fall/Stand/Raw Video",
+                    "version": 1,
+                    "datasetVersionId": 435976,
+                    "dataFile": {
+                        "id": 8138935,
+                        "persistentId": "",
+                        "filename": "f_raw_s_1.rar",
+                        "contentType": "application/x-rar-compressed",
+                        "friendlyType": "RAR Archive",
+                        "filesize": 765422252,
+                        "storageIdentifier": "s3://dvn-cloud:18d443046ed-010cff538c09",
+                        "rootDataFileId": -1,
+                        "md5": "1e5ce3d4681d5a3f0e5882d40d187a85",
+                        "checksum": {
+                            "type": "MD5",
+                            "value": "1e5ce3d4681d5a3f0e5882d40d187a85"
+                        },
+                        "tabularData": false,
+                        "creationDate": "2024-01-26",
+                        "publicationDate": "2024-03-10",
+                        "directoryLabel": "Fall Detection Video Dataset/Fall/Stand/Raw Video",
+                        "lastUpdateTime": "2025-02-02T10:32:32Z",
+                        "fileAccessRequest": true
+                    }
+                },
+                {
+                    "label": "f_raw_s_2.rar",
+                    "restricted": false,
+                    "directoryLabel": "Fall Detection Video Dataset/Fall/Stand/Raw Video",
+                    "version": 1,
+                    "datasetVersionId": 435976,
+                    "dataFile": {
+                        "id": 8138937,
+                        "persistentId": "",
+                        "filename": "f_raw_s_2.rar",
+                        "contentType": "application/x-rar-compressed",
+                        "friendlyType": "RAR Archive",
+                        "filesize": 560684796,
+                        "storageIdentifier": "s3://dvn-cloud:18d443bb3d9-548ab300cae7",
+                        "rootDataFileId": -1,
+                        "md5": "8b760af329aac621c71866feac0e507e",
+                        "checksum": {
+                            "type": "MD5",
+                            "value": "8b760af329aac621c71866feac0e507e"
+                        },
+                        "tabularData": false,
+                        "creationDate": "2024-01-26",
+                        "publicationDate": "2024-03-10",
+                        "directoryLabel": "Fall Detection Video Dataset/Fall/Stand/Raw Video",
+                        "lastUpdateTime": "2025-02-02T10:32:32Z",
+                        "fileAccessRequest": true
+                    }
+                },
+                {
+                    "label": "f_raw_s_3.rar",
+                    "restricted": false,
+                    "directoryLabel": "Fall Detection Video Dataset/Fall/Stand/Raw Video",
+                    "version": 1,
+                    "datasetVersionId": 435976,
+                    "dataFile": {
+                        "id": 8138941,
+                        "persistentId": "",
+                        "filename": "f_raw_s_3.rar",
+                        "contentType": "application/x-rar-compressed",
+                        "friendlyType": "RAR Archive",
+                        "filesize": 1276399620,
+                        "storageIdentifier": "s3://dvn-cloud:18d445093e2-aa1c2bd6d142",
+                        "rootDataFileId": -1,
+                        "md5": "5cde910609f902b76bb23267e4d4655f",
+                        "checksum": {
+                            "type": "MD5",
+                            "value": "5cde910609f902b76bb23267e4d4655f"
+                        },
+                        "tabularData": false,
+                        "creationDate": "2024-01-26",
+                        "publicationDate": "2024-03-10",
+                        "directoryLabel": "Fall Detection Video Dataset/Fall/Stand/Raw Video",
+                        "lastUpdateTime": "2025-02-02T10:32:32Z",
+                        "fileAccessRequest": true
+                    }
+                },
+                {
+                    "label": "nf_mask_b_1_ketpoints_csv.rar",
+                    "restricted": false,
+                    "directoryLabel": "Fall Detection Video Dataset/No Fall/Bed/Mask Video",
+                    "version": 1,
+                    "datasetVersionId": 435976,
+                    "dataFile": {
+                        "id": 10857231,
+                        "persistentId": "",
+                        "filename": "nf_mask_b_1_ketpoints_csv.rar",
+                        "contentType": "application/x-compressed",
+                        "friendlyType": "Compressed Archive",
+                        "filesize": 27426506,
+                        "storageIdentifier": "s3://dvn-cloud:194c627ffc0-c7ecb2e6ca8e",
+                        "rootDataFileId": -1,
+                        "md5": "5fbed89f55ceb764ad907954738055dc",
+                        "checksum": {
+                            "type": "MD5",
+                            "value": "5fbed89f55ceb764ad907954738055dc"
+                        },
+                        "tabularData": false,
+                        "creationDate": "2025-02-02",
+                        "publicationDate": "2025-02-02",
+                        "directoryLabel": "Fall Detection Video Dataset/No Fall/Bed/Mask Video",
+                        "lastUpdateTime": "2025-02-02T10:32:32Z",
+                        "fileAccessRequest": true
+                    }
+                },
+                {
+                    "label": "nf_mask_b_1.rar",
+                    "restricted": false,
+                    "directoryLabel": "Fall Detection Video Dataset/No Fall/Bed/Mask Video",
+                    "version": 1,
+                    "datasetVersionId": 435976,
+                    "dataFile": {
+                        "id": 8140282,
+                        "persistentId": "",
+                        "filename": "nf_mask_b_1.rar",
+                        "contentType": "application/x-rar-compressed",
+                        "friendlyType": "RAR Archive",
+                        "filesize": 2651537192,
+                        "storageIdentifier": "s3://dvn-cloud:18d47397b2c-cca8bb5e014a",
+                        "rootDataFileId": -1,
+                        "md5": "20aac56917ab2fce4c145f124146ba2c",
+                        "checksum": {
+                            "type": "MD5",
+                            "value": "20aac56917ab2fce4c145f124146ba2c"
+                        },
+                        "tabularData": false,
+                        "creationDate": "2024-01-26",
+                        "publicationDate": "2024-03-10",
+                        "directoryLabel": "Fall Detection Video Dataset/No Fall/Bed/Mask Video",
+                        "lastUpdateTime": "2025-02-02T10:32:32Z",
+                        "fileAccessRequest": true
+                    }
+                },
+                {
+                    "label": "nf_mask_b_2_ketpoints_csv.rar",
+                    "restricted": false,
+                    "directoryLabel": "Fall Detection Video Dataset/No Fall/Bed/Mask Video",
+                    "version": 1,
+                    "datasetVersionId": 435976,
+                    "dataFile": {
+                        "id": 10857232,
+                        "persistentId": "",
+                        "filename": "nf_mask_b_2_ketpoints_csv.rar",
+                        "contentType": "application/x-compressed",
+                        "friendlyType": "Compressed Archive",
+                        "filesize": 7285411,
+                        "storageIdentifier": "s3://dvn-cloud:194c62d379c-c2ae73542976",
+                        "rootDataFileId": -1,
+                        "md5": "ed885f35e2af5f15af515b9024176540",
+                        "checksum": {
+                            "type": "MD5",
+                            "value": "ed885f35e2af5f15af515b9024176540"
+                        },
+                        "tabularData": false,
+                        "creationDate": "2025-02-02",
+                        "publicationDate": "2025-02-02",
+                        "directoryLabel": "Fall Detection Video Dataset/No Fall/Bed/Mask Video",
+                        "lastUpdateTime": "2025-02-02T10:32:32Z",
+                        "fileAccessRequest": true
+                    }
+                },
+                {
+                    "label": "nf_mask_b_2.rar",
+                    "restricted": false,
+                    "directoryLabel": "Fall Detection Video Dataset/No Fall/Bed/Mask Video",
+                    "version": 1,
+                    "datasetVersionId": 435976,
+                    "dataFile": {
+                        "id": 8140283,
+                        "persistentId": "",
+                        "filename": "nf_mask_b_2.rar",
+                        "contentType": "application/x-rar-compressed",
+                        "friendlyType": "RAR Archive",
+                        "filesize": 556674848,
+                        "storageIdentifier": "s3://dvn-cloud:18d4747b82b-991144198a05",
+                        "rootDataFileId": -1,
+                        "md5": "9ace0050cb5613f45678ede1ad45f8f3",
+                        "checksum": {
+                            "type": "MD5",
+                            "value": "9ace0050cb5613f45678ede1ad45f8f3"
+                        },
+                        "tabularData": false,
+                        "creationDate": "2024-01-26",
+                        "publicationDate": "2024-03-10",
+                        "directoryLabel": "Fall Detection Video Dataset/No Fall/Bed/Mask Video",
+                        "lastUpdateTime": "2025-02-02T10:32:32Z",
+                        "fileAccessRequest": true
+                    }
+                },
+                {
+                    "label": "nf_mask_b_3_ketpoints_csv.rar",
+                    "restricted": false,
+                    "directoryLabel": "Fall Detection Video Dataset/No Fall/Bed/Mask Video",
+                    "version": 1,
+                    "datasetVersionId": 435976,
+                    "dataFile": {
+                        "id": 10857233,
+                        "persistentId": "",
+                        "filename": "nf_mask_b_3_ketpoints_csv.rar",
+                        "contentType": "application/x-compressed",
+                        "friendlyType": "Compressed Archive",
+                        "filesize": 18008127,
+                        "storageIdentifier": "s3://dvn-cloud:194c62e1aaa-c1b19c61c249",
+                        "rootDataFileId": -1,
+                        "md5": "4b066f22ab2abac37b18f001b0c78221",
+                        "checksum": {
+                            "type": "MD5",
+                            "value": "4b066f22ab2abac37b18f001b0c78221"
+                        },
+                        "tabularData": false,
+                        "creationDate": "2025-02-02",
+                        "publicationDate": "2025-02-02",
+                        "directoryLabel": "Fall Detection Video Dataset/No Fall/Bed/Mask Video",
+                        "lastUpdateTime": "2025-02-02T10:32:32Z",
+                        "fileAccessRequest": true
+                    }
+                },
+                {
+                    "label": "nf_mask_b_3.rar",
+                    "restricted": false,
+                    "directoryLabel": "Fall Detection Video Dataset/No Fall/Bed/Mask Video",
+                    "version": 1,
+                    "datasetVersionId": 435976,
+                    "dataFile": {
+                        "id": 8140284,
+                        "persistentId": "",
+                        "filename": "nf_mask_b_3.rar",
+                        "contentType": "application/x-rar-compressed",
+                        "friendlyType": "RAR Archive",
+                        "filesize": 1676157275,
+                        "storageIdentifier": "s3://dvn-cloud:18d474f77cf-562ce27f404a",
+                        "rootDataFileId": -1,
+                        "md5": "d3ae68c46ada019b3291380fa146f2e0",
+                        "checksum": {
+                            "type": "MD5",
+                            "value": "d3ae68c46ada019b3291380fa146f2e0"
+                        },
+                        "tabularData": false,
+                        "creationDate": "2024-01-26",
+                        "publicationDate": "2024-03-10",
+                        "directoryLabel": "Fall Detection Video Dataset/No Fall/Bed/Mask Video",
+                        "lastUpdateTime": "2025-02-02T10:32:32Z",
+                        "fileAccessRequest": true
+                    }
+                },
+                {
+                    "label": "nf_mask_b_4_ketpoints_csv.rar",
+                    "restricted": false,
+                    "directoryLabel": "Fall Detection Video Dataset/No Fall/Bed/Mask Video",
+                    "version": 1,
+                    "datasetVersionId": 435976,
+                    "dataFile": {
+                        "id": 10857234,
+                        "persistentId": "",
+                        "filename": "nf_mask_b_4_ketpoints_csv.rar",
+                        "contentType": "application/x-compressed",
+                        "friendlyType": "Compressed Archive",
+                        "filesize": 15302461,
+                        "storageIdentifier": "s3://dvn-cloud:194c62e9797-4b4d6575716c",
+                        "rootDataFileId": -1,
+                        "md5": "7885c69fba8b5ef343df949289627d4a",
+                        "checksum": {
+                            "type": "MD5",
+                            "value": "7885c69fba8b5ef343df949289627d4a"
+                        },
+                        "tabularData": false,
+                        "creationDate": "2025-02-02",
+                        "publicationDate": "2025-02-02",
+                        "directoryLabel": "Fall Detection Video Dataset/No Fall/Bed/Mask Video",
+                        "lastUpdateTime": "2025-02-02T10:32:32Z",
+                        "fileAccessRequest": true
+                    }
+                },
+                {
+                    "label": "nf_mask_b_4.rar",
+                    "restricted": false,
+                    "directoryLabel": "Fall Detection Video Dataset/No Fall/Bed/Mask Video",
+                    "version": 1,
+                    "datasetVersionId": 435976,
+                    "dataFile": {
+                        "id": 8140286,
+                        "persistentId": "",
+                        "filename": "nf_mask_b_4.rar",
+                        "contentType": "application/x-rar-compressed",
+                        "friendlyType": "RAR Archive",
+                        "filesize": 1739085371,
+                        "storageIdentifier": "s3://dvn-cloud:18d4755afb5-51d7025462ca",
+                        "rootDataFileId": -1,
+                        "md5": "5a0680a03fd0d34844ae38298a09554a",
+                        "checksum": {
+                            "type": "MD5",
+                            "value": "5a0680a03fd0d34844ae38298a09554a"
+                        },
+                        "tabularData": false,
+                        "creationDate": "2024-01-26",
+                        "publicationDate": "2024-03-10",
+                        "directoryLabel": "Fall Detection Video Dataset/No Fall/Bed/Mask Video",
+                        "lastUpdateTime": "2025-02-02T10:32:32Z",
+                        "fileAccessRequest": true
+                    }
+                },
+                {
+                    "label": "nf_mask_c_1_keypoints_csv.rar",
+                    "restricted": false,
+                    "directoryLabel": "Fall Detection Video Dataset/No Fall/Chair/Mask Video",
+                    "version": 1,
+                    "datasetVersionId": 435976,
+                    "dataFile": {
+                        "id": 10857235,
+                        "persistentId": "",
+                        "filename": "nf_mask_c_1_keypoints_csv.rar",
+                        "contentType": "application/x-compressed",
+                        "friendlyType": "Compressed Archive",
+                        "filesize": 19511887,
+                        "storageIdentifier": "s3://dvn-cloud:194c630b9a3-9d0c6055a3a0",
+                        "rootDataFileId": -1,
+                        "md5": "07388b30b7ed4f3683c0703e5913e871",
+                        "checksum": {
+                            "type": "MD5",
+                            "value": "07388b30b7ed4f3683c0703e5913e871"
+                        },
+                        "tabularData": false,
+                        "creationDate": "2025-02-02",
+                        "publicationDate": "2025-02-02",
+                        "directoryLabel": "Fall Detection Video Dataset/No Fall/Chair/Mask Video",
+                        "lastUpdateTime": "2025-02-02T10:32:32Z",
+                        "fileAccessRequest": true
+                    }
+                },
+                {
+                    "label": "nf_mask_c_1.rar",
+                    "restricted": false,
+                    "directoryLabel": "Fall Detection Video Dataset/No Fall/Chair/Mask Video",
+                    "version": 1,
+                    "datasetVersionId": 435976,
+                    "dataFile": {
+                        "id": 8140306,
+                        "persistentId": "",
+                        "filename": "nf_mask_c_1.rar",
+                        "contentType": "application/x-rar-compressed",
+                        "friendlyType": "RAR Archive",
+                        "filesize": 1755487439,
+                        "storageIdentifier": "s3://dvn-cloud:18d4780dc49-ab79c0bde512",
+                        "rootDataFileId": -1,
+                        "md5": "948d9775dba6355ad5d3a42e3bf1f516",
+                        "checksum": {
+                            "type": "MD5",
+                            "value": "948d9775dba6355ad5d3a42e3bf1f516"
+                        },
+                        "tabularData": false,
+                        "creationDate": "2024-01-26",
+                        "publicationDate": "2024-03-10",
+                        "directoryLabel": "Fall Detection Video Dataset/No Fall/Chair/Mask Video",
+                        "lastUpdateTime": "2025-02-02T10:32:32Z",
+                        "fileAccessRequest": true
+                    }
+                },
+                {
+                    "label": "nf_mask_c_2_keypoints_csv.rar",
+                    "restricted": false,
+                    "directoryLabel": "Fall Detection Video Dataset/No Fall/Chair/Mask Video",
+                    "version": 1,
+                    "datasetVersionId": 435976,
+                    "dataFile": {
+                        "id": 10857236,
+                        "persistentId": "",
+                        "filename": "nf_mask_c_2_keypoints_csv.rar",
+                        "contentType": "application/x-compressed",
+                        "friendlyType": "Compressed Archive",
+                        "filesize": 18185307,
+                        "storageIdentifier": "s3://dvn-cloud:194c631b205-6a1843bf5750",
+                        "rootDataFileId": -1,
+                        "md5": "0b7fdafa17afc67f501cc539aac73b50",
+                        "checksum": {
+                            "type": "MD5",
+                            "value": "0b7fdafa17afc67f501cc539aac73b50"
+                        },
+                        "tabularData": false,
+                        "creationDate": "2025-02-02",
+                        "publicationDate": "2025-02-02",
+                        "directoryLabel": "Fall Detection Video Dataset/No Fall/Chair/Mask Video",
+                        "lastUpdateTime": "2025-02-02T10:32:32Z",
+                        "fileAccessRequest": true
+                    }
+                },
+                {
+                    "label": "nf_mask_c_2.rar",
+                    "restricted": false,
+                    "directoryLabel": "Fall Detection Video Dataset/No Fall/Chair/Mask Video",
+                    "version": 1,
+                    "datasetVersionId": 435976,
+                    "dataFile": {
+                        "id": 8140301,
+                        "persistentId": "",
+                        "filename": "nf_mask_c_2.rar",
+                        "contentType": "application/x-rar-compressed",
+                        "friendlyType": "RAR Archive",
+                        "filesize": 1237434579,
+                        "storageIdentifier": "s3://dvn-cloud:18d477711bb-774c42bf195f",
+                        "rootDataFileId": -1,
+                        "md5": "a83a6761c951b2cf6fb41639add87a11",
+                        "checksum": {
+                            "type": "MD5",
+                            "value": "a83a6761c951b2cf6fb41639add87a11"
+                        },
+                        "tabularData": false,
+                        "creationDate": "2024-01-26",
+                        "publicationDate": "2024-03-10",
+                        "directoryLabel": "Fall Detection Video Dataset/No Fall/Chair/Mask Video",
+                        "lastUpdateTime": "2025-02-02T10:32:32Z",
+                        "fileAccessRequest": true
+                    }
+                },
+                {
+                    "label": "nf_mask_c_3_keypoints_csv.rar",
+                    "restricted": false,
+                    "directoryLabel": "Fall Detection Video Dataset/No Fall/Chair/Mask Video",
+                    "version": 1,
+                    "datasetVersionId": 435976,
+                    "dataFile": {
+                        "id": 10857237,
+                        "persistentId": "",
+                        "filename": "nf_mask_c_3_keypoints_csv.rar",
+                        "contentType": "application/x-compressed",
+                        "friendlyType": "Compressed Archive",
+                        "filesize": 29452154,
+                        "storageIdentifier": "s3://dvn-cloud:194c6324933-4ffa9b6c0cc3",
+                        "rootDataFileId": -1,
+                        "md5": "7ffcf37ff30691b203252c6f366b3aae",
+                        "checksum": {
+                            "type": "MD5",
+                            "value": "7ffcf37ff30691b203252c6f366b3aae"
+                        },
+                        "tabularData": false,
+                        "creationDate": "2025-02-02",
+                        "publicationDate": "2025-02-02",
+                        "directoryLabel": "Fall Detection Video Dataset/No Fall/Chair/Mask Video",
+                        "lastUpdateTime": "2025-02-02T10:32:32Z",
+                        "fileAccessRequest": true
+                    }
+                },
+                {
+                    "label": "nf_mask_c_3.rar",
+                    "restricted": false,
+                    "directoryLabel": "Fall Detection Video Dataset/No Fall/Chair/Mask Video",
+                    "version": 1,
+                    "datasetVersionId": 435976,
+                    "dataFile": {
+                        "id": 8140298,
+                        "persistentId": "",
+                        "filename": "nf_mask_c_3.rar",
+                        "contentType": "application/x-rar-compressed",
+                        "friendlyType": "RAR Archive",
+                        "filesize": 2156062507,
+                        "storageIdentifier": "s3://dvn-cloud:18d4771058d-9e1670b7e9c9",
+                        "rootDataFileId": -1,
+                        "md5": "1b70a28ac8e34958277741274c5ad3db",
+                        "checksum": {
+                            "type": "MD5",
+                            "value": "1b70a28ac8e34958277741274c5ad3db"
+                        },
+                        "tabularData": false,
+                        "creationDate": "2024-01-26",
+                        "publicationDate": "2024-03-10",
+                        "directoryLabel": "Fall Detection Video Dataset/No Fall/Chair/Mask Video",
+                        "lastUpdateTime": "2025-02-02T10:32:32Z",
+                        "fileAccessRequest": true
+                    }
+                },
+                {
+                    "label": "nf_mask_s_1_keypoints_csv.rar",
+                    "restricted": false,
+                    "directoryLabel": "Fall Detection Video Dataset/No Fall/Stand/Mask Video",
+                    "version": 1,
+                    "datasetVersionId": 435976,
+                    "dataFile": {
+                        "id": 10857238,
+                        "persistentId": "",
+                        "filename": "nf_mask_s_1_keypoints_csv.rar",
+                        "contentType": "application/x-compressed",
+                        "friendlyType": "Compressed Archive",
+                        "filesize": 18031528,
+                        "storageIdentifier": "s3://dvn-cloud:194c63584aa-2ac8371a3ccf",
+                        "rootDataFileId": -1,
+                        "md5": "c55df231ae660dd7e595af772f92833b",
+                        "checksum": {
+                            "type": "MD5",
+                            "value": "c55df231ae660dd7e595af772f92833b"
+                        },
+                        "tabularData": false,
+                        "creationDate": "2025-02-02",
+                        "publicationDate": "2025-02-02",
+                        "directoryLabel": "Fall Detection Video Dataset/No Fall/Stand/Mask Video",
+                        "lastUpdateTime": "2025-02-02T10:32:32Z",
+                        "fileAccessRequest": true
+                    }
+                },
+                {
+                    "label": "nf_mask_s_1.rar",
+                    "restricted": false,
+                    "directoryLabel": "Fall Detection Video Dataset/No Fall/Stand/Mask Video",
+                    "version": 1,
+                    "datasetVersionId": 435976,
+                    "dataFile": {
+                        "id": 8140314,
+                        "persistentId": "",
+                        "filename": "nf_mask_s_1.rar",
+                        "contentType": "application/x-rar-compressed",
+                        "friendlyType": "RAR Archive",
+                        "filesize": 1656272306,
+                        "storageIdentifier": "s3://dvn-cloud:18d47a975a7-175c376c943f",
+                        "rootDataFileId": -1,
+                        "md5": "a0257fc24c92458a176af7dcbbb9fd57",
+                        "checksum": {
+                            "type": "MD5",
+                            "value": "a0257fc24c92458a176af7dcbbb9fd57"
+                        },
+                        "tabularData": false,
+                        "creationDate": "2024-01-26",
+                        "publicationDate": "2024-03-10",
+                        "directoryLabel": "Fall Detection Video Dataset/No Fall/Stand/Mask Video",
+                        "lastUpdateTime": "2025-02-02T10:32:32Z",
+                        "fileAccessRequest": true
+                    }
+                },
+                {
+                    "label": "nf_mask_s_2_keypoints_csv.rar",
+                    "restricted": false,
+                    "directoryLabel": "Fall Detection Video Dataset/No Fall/Stand/Mask Video",
+                    "version": 1,
+                    "datasetVersionId": 435976,
+                    "dataFile": {
+                        "id": 10857239,
+                        "persistentId": "",
+                        "filename": "nf_mask_s_2_keypoints_csv.rar",
+                        "contentType": "application/x-compressed",
+                        "friendlyType": "Compressed Archive",
+                        "filesize": 15789913,
+                        "storageIdentifier": "s3://dvn-cloud:194c6360799-b5afb9618b6d",
+                        "rootDataFileId": -1,
+                        "md5": "77056144d732da74171278e87b5ae4ff",
+                        "checksum": {
+                            "type": "MD5",
+                            "value": "77056144d732da74171278e87b5ae4ff"
+                        },
+                        "tabularData": false,
+                        "creationDate": "2025-02-02",
+                        "publicationDate": "2025-02-02",
+                        "directoryLabel": "Fall Detection Video Dataset/No Fall/Stand/Mask Video",
+                        "lastUpdateTime": "2025-02-02T10:32:32Z",
+                        "fileAccessRequest": true
+                    }
+                },
+                {
+                    "label": "nf_mask_s_2.rar",
+                    "restricted": false,
+                    "directoryLabel": "Fall Detection Video Dataset/No Fall/Stand/Mask Video",
+                    "version": 1,
+                    "datasetVersionId": 435976,
+                    "dataFile": {
+                        "id": 8140313,
+                        "persistentId": "",
+                        "filename": "nf_mask_s_2.rar",
+                        "contentType": "application/x-rar-compressed",
+                        "friendlyType": "RAR Archive",
+                        "filesize": 1075191566,
+                        "storageIdentifier": "s3://dvn-cloud:18d47a26963-e79321ca5c8d",
+                        "rootDataFileId": -1,
+                        "md5": "6c655ed7a60c63b73caebb7ffcb0a275",
+                        "checksum": {
+                            "type": "MD5",
+                            "value": "6c655ed7a60c63b73caebb7ffcb0a275"
+                        },
+                        "tabularData": false,
+                        "creationDate": "2024-01-26",
+                        "publicationDate": "2024-03-10",
+                        "directoryLabel": "Fall Detection Video Dataset/No Fall/Stand/Mask Video",
+                        "lastUpdateTime": "2025-02-02T10:32:32Z",
+                        "fileAccessRequest": true
+                    }
+                },
+                {
+                    "label": "nf_mask_s_3_keypoints_csv.rar",
+                    "restricted": false,
+                    "directoryLabel": "Fall Detection Video Dataset/No Fall/Stand/Mask Video",
+                    "version": 1,
+                    "datasetVersionId": 435976,
+                    "dataFile": {
+                        "id": 10857240,
+                        "persistentId": "",
+                        "filename": "nf_mask_s_3_keypoints_csv.rar",
+                        "contentType": "application/x-compressed",
+                        "friendlyType": "Compressed Archive",
+                        "filesize": 31464919,
+                        "storageIdentifier": "s3://dvn-cloud:194c636b2d9-a43099529ab0",
+                        "rootDataFileId": -1,
+                        "md5": "c00140a7a10a9908660ff997191fb769",
+                        "checksum": {
+                            "type": "MD5",
+                            "value": "c00140a7a10a9908660ff997191fb769"
+                        },
+                        "tabularData": false,
+                        "creationDate": "2025-02-02",
+                        "publicationDate": "2025-02-02",
+                        "directoryLabel": "Fall Detection Video Dataset/No Fall/Stand/Mask Video",
+                        "lastUpdateTime": "2025-02-02T10:32:32Z",
+                        "fileAccessRequest": true
+                    }
+                },
+                {
+                    "label": "nf_mask_s_3.rar",
+                    "restricted": false,
+                    "directoryLabel": "Fall Detection Video Dataset/No Fall/Stand/Mask Video",
+                    "version": 1,
+                    "datasetVersionId": 435976,
+                    "dataFile": {
+                        "id": 8140311,
+                        "persistentId": "",
+                        "filename": "nf_mask_s_3.rar",
+                        "contentType": "application/x-rar-compressed",
+                        "friendlyType": "RAR Archive",
+                        "filesize": 2112020279,
+                        "storageIdentifier": "s3://dvn-cloud:18d479c1a1f-d4b4960da6a9",
+                        "rootDataFileId": -1,
+                        "md5": "502798896f8e970c09576de5c3f56a15",
+                        "checksum": {
+                            "type": "MD5",
+                            "value": "502798896f8e970c09576de5c3f56a15"
+                        },
+                        "tabularData": false,
+                        "creationDate": "2024-01-26",
+                        "publicationDate": "2024-03-10",
+                        "directoryLabel": "Fall Detection Video Dataset/No Fall/Stand/Mask Video",
+                        "lastUpdateTime": "2025-02-02T10:32:32Z",
+                        "fileAccessRequest": true
+                    }
+                },
+                {
+                    "label": "nf_raw_b_1.rar",
+                    "restricted": false,
+                    "directoryLabel": "Fall Detection Video Dataset/No Fall/Bed/Raw Video",
+                    "version": 1,
+                    "datasetVersionId": 435976,
+                    "dataFile": {
+                        "id": 8140287,
+                        "persistentId": "",
+                        "filename": "nf_raw_b_1.rar",
+                        "contentType": "application/x-rar-compressed",
+                        "friendlyType": "RAR Archive",
+                        "filesize": 1258800265,
+                        "storageIdentifier": "s3://dvn-cloud:18d475d5220-0550cb5bb25b",
+                        "rootDataFileId": -1,
+                        "md5": "0862d0927fefc660392f10eec644392e",
+                        "checksum": {
+                            "type": "MD5",
+                            "value": "0862d0927fefc660392f10eec644392e"
+                        },
+                        "tabularData": false,
+                        "creationDate": "2024-01-26",
+                        "publicationDate": "2024-03-10",
+                        "directoryLabel": "Fall Detection Video Dataset/No Fall/Bed/Raw Video",
+                        "lastUpdateTime": "2025-02-02T10:32:32Z",
+                        "fileAccessRequest": true
+                    }
+                },
+                {
+                    "label": "nf_raw_b_2.rar",
+                    "restricted": false,
+                    "directoryLabel": "Fall Detection Video Dataset/No Fall/Bed/Raw Video",
+                    "version": 1,
+                    "datasetVersionId": 435976,
+                    "dataFile": {
+                        "id": 8140288,
+                        "persistentId": "",
+                        "filename": "nf_raw_b_2.rar",
+                        "contentType": "application/x-rar-compressed",
+                        "friendlyType": "RAR Archive",
+                        "filesize": 227603580,
+                        "storageIdentifier": "s3://dvn-cloud:18d4760c691-6e496e9e3ca6",
+                        "rootDataFileId": -1,
+                        "md5": "ae97fb5dbde920357c3dd6298ed4e698",
+                        "checksum": {
+                            "type": "MD5",
+                            "value": "ae97fb5dbde920357c3dd6298ed4e698"
+                        },
+                        "tabularData": false,
+                        "creationDate": "2024-01-26",
+                        "publicationDate": "2024-03-10",
+                        "directoryLabel": "Fall Detection Video Dataset/No Fall/Bed/Raw Video",
+                        "lastUpdateTime": "2025-02-02T10:32:32Z",
+                        "fileAccessRequest": true
+                    }
+                },
+                {
+                    "label": "nf_raw_b_3.rar",
+                    "restricted": false,
+                    "directoryLabel": "Fall Detection Video Dataset/No Fall/Bed/Raw Video",
+                    "version": 1,
+                    "datasetVersionId": 435976,
+                    "dataFile": {
+                        "id": 8140291,
+                        "persistentId": "",
+                        "filename": "nf_raw_b_3.rar",
+                        "contentType": "application/x-rar-compressed",
+                        "friendlyType": "RAR Archive",
+                        "filesize": 699111256,
+                        "storageIdentifier": "s3://dvn-cloud:18d476428d8-947f0a0f022b",
+                        "rootDataFileId": -1,
+                        "md5": "ddefd1a7e2d5d7461f511209f5c1e526",
+                        "checksum": {
+                            "type": "MD5",
+                            "value": "ddefd1a7e2d5d7461f511209f5c1e526"
+                        },
+                        "tabularData": false,
+                        "creationDate": "2024-01-26",
+                        "publicationDate": "2024-03-10",
+                        "directoryLabel": "Fall Detection Video Dataset/No Fall/Bed/Raw Video",
+                        "lastUpdateTime": "2025-02-02T10:32:32Z",
+                        "fileAccessRequest": true
+                    }
+                },
+                {
+                    "label": "nf_raw_b_4.rar",
+                    "restricted": false,
+                    "directoryLabel": "Fall Detection Video Dataset/No Fall/Bed/Raw Video",
+                    "version": 1,
+                    "datasetVersionId": 435976,
+                    "dataFile": {
+                        "id": 8140295,
+                        "persistentId": "",
+                        "filename": "nf_raw_b_4.rar",
+                        "contentType": "application/x-rar-compressed",
+                        "friendlyType": "RAR Archive",
+                        "filesize": 632367611,
+                        "storageIdentifier": "s3://dvn-cloud:18d4768660f-724d16773b7a",
+                        "rootDataFileId": -1,
+                        "md5": "50e38e3dd6a06a7b72224d2a466aa4a1",
+                        "checksum": {
+                            "type": "MD5",
+                            "value": "50e38e3dd6a06a7b72224d2a466aa4a1"
+                        },
+                        "tabularData": false,
+                        "creationDate": "2024-01-26",
+                        "publicationDate": "2024-03-10",
+                        "directoryLabel": "Fall Detection Video Dataset/No Fall/Bed/Raw Video",
+                        "lastUpdateTime": "2025-02-02T10:32:32Z",
+                        "fileAccessRequest": true
+                    }
+                },
+                {
+                    "label": "nf_raw_c_1.rar",
+                    "restricted": false,
+                    "directoryLabel": "Fall Detection Video Dataset/No Fall/Chair/Raw Video",
+                    "version": 1,
+                    "datasetVersionId": 435976,
+                    "dataFile": {
+                        "id": 8140307,
+                        "persistentId": "",
+                        "filename": "nf_raw_c_1.rar",
+                        "contentType": "application/x-rar-compressed",
+                        "friendlyType": "RAR Archive",
+                        "filesize": 908841551,
+                        "storageIdentifier": "s3://dvn-cloud:18d47856456-ed10ac9b586f",
+                        "rootDataFileId": -1,
+                        "md5": "5dd3bb8f6800799784d24f0a2e00fc80",
+                        "checksum": {
+                            "type": "MD5",
+                            "value": "5dd3bb8f6800799784d24f0a2e00fc80"
+                        },
+                        "tabularData": false,
+                        "creationDate": "2024-01-26",
+                        "publicationDate": "2024-03-10",
+                        "directoryLabel": "Fall Detection Video Dataset/No Fall/Chair/Raw Video",
+                        "lastUpdateTime": "2025-02-02T10:32:32Z",
+                        "fileAccessRequest": true
+                    }
+                },
+                {
+                    "label": "nf_raw_c_2.rar",
+                    "restricted": false,
+                    "directoryLabel": "Fall Detection Video Dataset/No Fall/Chair/Raw Video",
+                    "version": 1,
+                    "datasetVersionId": 435976,
+                    "dataFile": {
+                        "id": 8140309,
+                        "persistentId": "",
+                        "filename": "nf_raw_c_2.rar",
+                        "contentType": "application/x-rar-compressed",
+                        "friendlyType": "RAR Archive",
+                        "filesize": 690444971,
+                        "storageIdentifier": "s3://dvn-cloud:18d47888dbc-abdb1965c41b",
+                        "rootDataFileId": -1,
+                        "md5": "c62c66aecdb9cc547964b80660e330cd",
+                        "checksum": {
+                            "type": "MD5",
+                            "value": "c62c66aecdb9cc547964b80660e330cd"
+                        },
+                        "tabularData": false,
+                        "creationDate": "2024-01-26",
+                        "publicationDate": "2024-03-10",
+                        "directoryLabel": "Fall Detection Video Dataset/No Fall/Chair/Raw Video",
+                        "lastUpdateTime": "2025-02-02T10:32:32Z",
+                        "fileAccessRequest": true
+                    }
+                },
+                {
+                    "label": "nf_raw_c_3.rar",
+                    "restricted": false,
+                    "directoryLabel": "Fall Detection Video Dataset/No Fall/Chair/Raw Video",
+                    "version": 1,
+                    "datasetVersionId": 435976,
+                    "dataFile": {
+                        "id": 8140310,
+                        "persistentId": "",
+                        "filename": "nf_raw_c_3.rar",
+                        "contentType": "application/x-rar-compressed",
+                        "friendlyType": "RAR Archive",
+                        "filesize": 1339326917,
+                        "storageIdentifier": "s3://dvn-cloud:18d4794ca4b-d05094a4ec54",
+                        "rootDataFileId": -1,
+                        "md5": "5f9c1e03d0396c7da756b70a6346a061",
+                        "checksum": {
+                            "type": "MD5",
+                            "value": "5f9c1e03d0396c7da756b70a6346a061"
+                        },
+                        "tabularData": false,
+                        "creationDate": "2024-01-26",
+                        "publicationDate": "2024-03-10",
+                        "directoryLabel": "Fall Detection Video Dataset/No Fall/Chair/Raw Video",
+                        "lastUpdateTime": "2025-02-02T10:32:32Z",
+                        "fileAccessRequest": true
+                    }
+                },
+                {
+                    "label": "nf_raw_s_1.rar",
+                    "restricted": false,
+                    "directoryLabel": "Fall Detection Video Dataset/No Fall/Stand/Raw Video",
+                    "version": 1,
+                    "datasetVersionId": 435976,
+                    "dataFile": {
+                        "id": 8140315,
+                        "persistentId": "",
+                        "filename": "nf_raw_s_1.rar",
+                        "contentType": "application/x-rar-compressed",
+                        "friendlyType": "RAR Archive",
+                        "filesize": 878207851,
+                        "storageIdentifier": "s3://dvn-cloud:18d47ae05fe-cde58ccf4add",
+                        "rootDataFileId": -1,
+                        "md5": "7fd5d6181ab15d36be37ed5c0bfda1d7",
+                        "checksum": {
+                            "type": "MD5",
+                            "value": "7fd5d6181ab15d36be37ed5c0bfda1d7"
+                        },
+                        "tabularData": false,
+                        "creationDate": "2024-01-26",
+                        "publicationDate": "2024-03-10",
+                        "directoryLabel": "Fall Detection Video Dataset/No Fall/Stand/Raw Video",
+                        "lastUpdateTime": "2025-02-02T10:32:32Z",
+                        "fileAccessRequest": true
+                    }
+                },
+                {
+                    "label": "nf_raw_s_2.rar",
+                    "restricted": false,
+                    "directoryLabel": "Fall Detection Video Dataset/No Fall/Stand/Raw Video",
+                    "version": 1,
+                    "datasetVersionId": 435976,
+                    "dataFile": {
+                        "id": 8140316,
+                        "persistentId": "",
+                        "filename": "nf_raw_s_2.rar",
+                        "contentType": "application/x-rar-compressed",
+                        "friendlyType": "RAR Archive",
+                        "filesize": 660707711,
+                        "storageIdentifier": "s3://dvn-cloud:18d47b14ffe-47f2cb9e4663",
+                        "rootDataFileId": -1,
+                        "md5": "a0ff24af13f10174fea40f7bf1274e94",
+                        "checksum": {
+                            "type": "MD5",
+                            "value": "a0ff24af13f10174fea40f7bf1274e94"
+                        },
+                        "tabularData": false,
+                        "creationDate": "2024-01-26",
+                        "publicationDate": "2024-03-10",
+                        "directoryLabel": "Fall Detection Video Dataset/No Fall/Stand/Raw Video",
+                        "lastUpdateTime": "2025-02-02T10:32:32Z",
+                        "fileAccessRequest": true
+                    }
+                },
+                {
+                    "label": "nf_raw_s_3.rar",
+                    "restricted": false,
+                    "directoryLabel": "Fall Detection Video Dataset/No Fall/Stand/Raw Video",
+                    "version": 1,
+                    "datasetVersionId": 435976,
+                    "dataFile": {
+                        "id": 8140317,
+                        "persistentId": "",
+                        "filename": "nf_raw_s_3.rar",
+                        "contentType": "application/x-rar-compressed",
+                        "friendlyType": "RAR Archive",
+                        "filesize": 1456702439,
+                        "storageIdentifier": "s3://dvn-cloud:18d47b70511-3eada9cfd39a",
+                        "rootDataFileId": -1,
+                        "md5": "f3f6f260fb936ab749ebe37f5cea55f9",
+                        "checksum": {
+                            "type": "MD5",
+                            "value": "f3f6f260fb936ab749ebe37f5cea55f9"
+                        },
+                        "tabularData": false,
+                        "creationDate": "2024-01-26",
+                        "publicationDate": "2024-03-10",
+                        "directoryLabel": "Fall Detection Video Dataset/No Fall/Stand/Raw Video",
+                        "lastUpdateTime": "2025-02-02T10:32:32Z",
+                        "fileAccessRequest": true
+                    }
+                }
+            ]
+        }
+    }
+}

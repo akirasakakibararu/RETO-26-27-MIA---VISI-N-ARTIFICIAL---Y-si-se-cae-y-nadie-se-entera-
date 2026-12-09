@@ -1,0 +1,691 @@
+{
+  "config": {
+    "model_sha256": "a083adb42303728ae14c4bd6bd56d80da46f82fb2564dbd6f31dcc92ea321646",
+    "ultralytics": "8.4.218",
+    "torch": "2.6.0+cu124",
+    "opencv": "5.1.0",
+    "fps": 30,
+    "imgsz": 640,
+    "conf": 0.25,
+    "device": "0",
+    "schema": 2,
+    "quantize": 16,
+    "annotate": true
+  },
+  "counts": {
+    "procesado": 12,
+    "omitido": 0,
+    "error": 0
+  },
+  "excluded": [
+    {
+      "video_id": "fall/chair/f_raw_c_1/f_raw_c_1/C_M_223.mp4",
+      "path": "datasets/fallvision/raw/fall/chair/f_raw_c_1/f_raw_c_1/C_M_223.mp4",
+      "archive": "f_raw_c_1.rar",
+      "archive_id": "8138622",
+      "label": "1",
+      "category": "fall",
+      "posture": "chair",
+      "fps": "90000.0",
+      "frames": "180000",
+      "width": "1080",
+      "height": "1920",
+      "duration_s": "2.0",
+      "status": "ok"
+    }
+  ],
+  "errors": [],
+  "videos": [
+    {
+      "coverage": 1.0,
+      "multi_frames": 0,
+      "untracked": 0,
+      "keypoints": 1530,
+      "mean_kp_conf": 0.9172797907411663,
+      "low_kp": 40,
+      "zero_kp": 0,
+      "tracks": [
+        {
+          "track_id": 1,
+          "observations": 90,
+          "first_sample": 0,
+          "last_sample": 89,
+          "gaps": 0
+        }
+      ],
+      "peak_reserved_mib": 104.0,
+      "video_id": "no_fall/bed/nf_raw_b_2/nf_raw_b_2/B_N_01.mp4",
+      "status": "ok",
+      "signature": {
+        "model_sha256": "a083adb42303728ae14c4bd6bd56d80da46f82fb2564dbd6f31dcc92ea321646",
+        "ultralytics": "8.4.218",
+        "torch": "2.6.0+cu124",
+        "opencv": "5.1.0",
+        "fps": 30,
+        "imgsz": 640,
+        "conf": 0.25,
+        "device": "0",
+        "schema": 2,
+        "quantize": 16,
+        "annotate": true,
+        "source_size": 1772485,
+        "source_mtime": 1704785510000000000
+      },
+      "decoded": 90,
+      "sampled": 90,
+      "detected_frames": 90,
+      "rows": 90,
+      "seconds": 3.885,
+      "warnings": [],
+      "csv_bytes": 115450
+    },
+    {
+      "coverage": 0.96,
+      "multi_frames": 54,
+      "untracked": 0,
+      "keypoints": 3366,
+      "mean_kp_conf": 0.7432642549683632,
+      "low_kp": 509,
+      "zero_kp": 0,
+      "tracks": [
+        {
+          "track_id": 1,
+          "observations": 142,
+          "first_sample": 6,
+          "last_sample": 149,
+          "gaps": 2
+        },
+        {
+          "track_id": 2,
+          "observations": 56,
+          "first_sample": 61,
+          "last_sample": 149,
+          "gaps": 33
+        }
+      ],
+      "peak_reserved_mib": 104.0,
+      "video_id": "no_fall/bed/nf_raw_b_1/nf_raw_b_1/B_N_540.mp4",
+      "status": "ok",
+      "signature": {
+        "model_sha256": "a083adb42303728ae14c4bd6bd56d80da46f82fb2564dbd6f31dcc92ea321646",
+        "ultralytics": "8.4.218",
+        "torch": "2.6.0+cu124",
+        "opencv": "5.1.0",
+        "fps": 30,
+        "imgsz": 640,
+        "conf": 0.25,
+        "device": "0",
+        "schema": 2,
+        "quantize": 16,
+        "annotate": true,
+        "source_size": 305477,
+        "source_mtime": 1704868612000000000
+      },
+      "decoded": 150,
+      "sampled": 150,
+      "detected_frames": 144,
+      "rows": 204,
+      "seconds": 3.363,
+      "warnings": [],
+      "csv_bytes": 248863
+    },
+    {
+      "coverage": 1.0,
+      "multi_frames": 0,
+      "untracked": 0,
+      "keypoints": 1020,
+      "mean_kp_conf": 0.8532055312511968,
+      "low_kp": 76,
+      "zero_kp": 0,
+      "tracks": [
+        {
+          "track_id": 1,
+          "observations": 60,
+          "first_sample": 0,
+          "last_sample": 59,
+          "gaps": 0
+        }
+      ],
+      "peak_reserved_mib": 104.0,
+      "video_id": "fall/bed/f_raw_b_3/f_raw_b_3/B_N_01.mp4",
+      "status": "ok",
+      "signature": {
+        "model_sha256": "a083adb42303728ae14c4bd6bd56d80da46f82fb2564dbd6f31dcc92ea321646",
+        "ultralytics": "8.4.218",
+        "torch": "2.6.0+cu124",
+        "opencv": "5.1.0",
+        "fps": 30,
+        "imgsz": 640,
+        "conf": 0.25,
+        "device": "0",
+        "schema": 2,
+        "quantize": 16,
+        "annotate": true,
+        "source_size": 1237150,
+        "source_mtime": 1701758854000000000
+      },
+      "decoded": 60,
+      "sampled": 60,
+      "detected_frames": 60,
+      "rows": 60,
+      "seconds": 2.402,
+      "warnings": [],
+      "csv_bytes": 76884
+    },
+    {
+      "coverage": 0.4666666666666667,
+      "multi_frames": 6,
+      "untracked": 0,
+      "keypoints": 578,
+      "mean_kp_conf": 0.4571166253007407,
+      "low_kp": 244,
+      "zero_kp": 0,
+      "tracks": [
+        {
+          "track_id": 1,
+          "observations": 7,
+          "first_sample": 0,
+          "last_sample": 6,
+          "gaps": 0
+        },
+        {
+          "track_id": 2,
+          "observations": 27,
+          "first_sample": 0,
+          "last_sample": 59,
+          "gaps": 33
+        }
+      ],
+      "peak_reserved_mib": 104.0,
+      "video_id": "fall/bed/f_raw_b_2/f_raw_b_2/B_N_540.mp4",
+      "status": "ok",
+      "signature": {
+        "model_sha256": "a083adb42303728ae14c4bd6bd56d80da46f82fb2564dbd6f31dcc92ea321646",
+        "ultralytics": "8.4.218",
+        "torch": "2.6.0+cu124",
+        "opencv": "5.1.0",
+        "fps": 30,
+        "imgsz": 640,
+        "conf": 0.25,
+        "device": "0",
+        "schema": 2,
+        "quantize": 16,
+        "annotate": true,
+        "source_size": 181894,
+        "source_mtime": 1701820010000000000
+      },
+      "decoded": 60,
+      "sampled": 60,
+      "detected_frames": 28,
+      "rows": 66,
+      "seconds": 1.157,
+      "warnings": [
+        "Cobertura inferior al 80%; revisar visualmente"
+      ],
+      "csv_bytes": 49193
+    },
+    {
+      "coverage": 1.0,
+      "multi_frames": 22,
+      "untracked": 0,
+      "keypoints": 1139,
+      "mean_kp_conf": 0.6663898061094209,
+      "low_kp": 311,
+      "zero_kp": 0,
+      "tracks": [
+        {
+          "track_id": 1,
+          "observations": 28,
+          "first_sample": 0,
+          "last_sample": 29,
+          "gaps": 2
+        },
+        {
+          "track_id": 3,
+          "observations": 24,
+          "first_sample": 6,
+          "last_sample": 29,
+          "gaps": 0
+        },
+        {
+          "track_id": 4,
+          "observations": 11,
+          "first_sample": 7,
+          "last_sample": 21,
+          "gaps": 4
+        },
+        {
+          "track_id": 5,
+          "observations": 4,
+          "first_sample": 8,
+          "last_sample": 11,
+          "gaps": 0
+        }
+      ],
+      "peak_reserved_mib": 104.0,
+      "video_id": "fall/standing/f_raw_s_2/f_raw_s_2/S_M_01_resized.mp4",
+      "status": "ok",
+      "signature": {
+        "model_sha256": "a083adb42303728ae14c4bd6bd56d80da46f82fb2564dbd6f31dcc92ea321646",
+        "ultralytics": "8.4.218",
+        "torch": "2.6.0+cu124",
+        "opencv": "5.1.0",
+        "fps": 30,
+        "imgsz": 640,
+        "conf": 0.25,
+        "device": "0",
+        "schema": 2,
+        "quantize": 16,
+        "annotate": true,
+        "source_size": 1274639,
+        "source_mtime": 1704955338000000000
+      },
+      "decoded": 30,
+      "sampled": 30,
+      "detected_frames": 30,
+      "rows": 67,
+      "seconds": 1.053,
+      "warnings": [],
+      "csv_bytes": 101964
+    },
+    {
+      "coverage": 0.9775280898876404,
+      "multi_frames": 0,
+      "untracked": 0,
+      "keypoints": 1479,
+      "mean_kp_conf": 0.8219441509956117,
+      "low_kp": 168,
+      "zero_kp": 0,
+      "tracks": [
+        {
+          "track_id": 1,
+          "observations": 80,
+          "first_sample": 0,
+          "last_sample": 88,
+          "gaps": 9
+        },
+        {
+          "track_id": 2,
+          "observations": 7,
+          "first_sample": 58,
+          "last_sample": 64,
+          "gaps": 0
+        }
+      ],
+      "peak_reserved_mib": 104.0,
+      "video_id": "fall/standing/f_raw_s_3/f_raw_s_3/S_N_99_resized.mp4",
+      "status": "ok",
+      "signature": {
+        "model_sha256": "a083adb42303728ae14c4bd6bd56d80da46f82fb2564dbd6f31dcc92ea321646",
+        "ultralytics": "8.4.218",
+        "torch": "2.6.0+cu124",
+        "opencv": "5.1.0",
+        "fps": 30,
+        "imgsz": 640,
+        "conf": 0.25,
+        "device": "0",
+        "schema": 2,
+        "quantize": 16,
+        "annotate": true,
+        "source_size": 2092482,
+        "source_mtime": 1704793582000000000
+      },
+      "decoded": 89,
+      "sampled": 89,
+      "detected_frames": 87,
+      "rows": 89,
+      "seconds": 2.712,
+      "warnings": [],
+      "csv_bytes": 135288
+    },
+    {
+      "coverage": 1.0,
+      "multi_frames": 0,
+      "untracked": 0,
+      "keypoints": 1020,
+      "mean_kp_conf": 0.954948589848537,
+      "low_kp": 31,
+      "zero_kp": 0,
+      "tracks": [
+        {
+          "track_id": 1,
+          "observations": 60,
+          "first_sample": 0,
+          "last_sample": 59,
+          "gaps": 0
+        }
+      ],
+      "peak_reserved_mib": 104.0,
+      "video_id": "fall/chair/f_raw_c_1/f_raw_c_1/C_M_01_resized.mp4",
+      "status": "ok",
+      "signature": {
+        "model_sha256": "a083adb42303728ae14c4bd6bd56d80da46f82fb2564dbd6f31dcc92ea321646",
+        "ultralytics": "8.4.218",
+        "torch": "2.6.0+cu124",
+        "opencv": "5.1.0",
+        "fps": 30,
+        "imgsz": 640,
+        "conf": 0.25,
+        "device": "0",
+        "schema": 2,
+        "quantize": 16,
+        "annotate": true,
+        "source_size": 2344868,
+        "source_mtime": 1704954818000000000
+      },
+      "decoded": 60,
+      "sampled": 60,
+      "detected_frames": 60,
+      "rows": 60,
+      "seconds": 1.816,
+      "warnings": [],
+      "csv_bytes": 92257
+    },
+    {
+      "coverage": 1.0,
+      "multi_frames": 48,
+      "untracked": 0,
+      "keypoints": 4709,
+      "mean_kp_conf": 0.4340235924335973,
+      "low_kp": 2488,
+      "zero_kp": 7,
+      "tracks": [
+        {
+          "track_id": 1,
+          "observations": 48,
+          "first_sample": 0,
+          "last_sample": 47,
+          "gaps": 0
+        },
+        {
+          "track_id": 2,
+          "observations": 48,
+          "first_sample": 0,
+          "last_sample": 47,
+          "gaps": 0
+        },
+        {
+          "track_id": 3,
+          "observations": 48,
+          "first_sample": 0,
+          "last_sample": 47,
+          "gaps": 0
+        },
+        {
+          "track_id": 4,
+          "observations": 41,
+          "first_sample": 0,
+          "last_sample": 47,
+          "gaps": 7
+        },
+        {
+          "track_id": 5,
+          "observations": 48,
+          "first_sample": 0,
+          "last_sample": 47,
+          "gaps": 0
+        },
+        {
+          "track_id": 6,
+          "observations": 44,
+          "first_sample": 0,
+          "last_sample": 44,
+          "gaps": 1
+        }
+      ],
+      "peak_reserved_mib": 104.0,
+      "video_id": "fall/chair/f_raw_c_2/f_raw_c_2/C_N_99_resized.mp4",
+      "status": "ok",
+      "signature": {
+        "model_sha256": "a083adb42303728ae14c4bd6bd56d80da46f82fb2564dbd6f31dcc92ea321646",
+        "ultralytics": "8.4.218",
+        "torch": "2.6.0+cu124",
+        "opencv": "5.1.0",
+        "fps": 30,
+        "imgsz": 640,
+        "conf": 0.25,
+        "device": "0",
+        "schema": 2,
+        "quantize": 16,
+        "annotate": true,
+        "source_size": 1752275,
+        "source_mtime": 1704792994000000000
+      },
+      "decoded": 48,
+      "sampled": 48,
+      "detected_frames": 48,
+      "rows": 277,
+      "seconds": 1.572,
+      "warnings": [],
+      "csv_bytes": 414473
+    },
+    {
+      "coverage": 1.0,
+      "multi_frames": 45,
+      "untracked": 0,
+      "keypoints": 2805,
+      "mean_kp_conf": 0.7376613837937408,
+      "low_kp": 534,
+      "zero_kp": 0,
+      "tracks": [
+        {
+          "track_id": 1,
+          "observations": 120,
+          "first_sample": 0,
+          "last_sample": 119,
+          "gaps": 0
+        },
+        {
+          "track_id": 2,
+          "observations": 41,
+          "first_sample": 5,
+          "last_sample": 70,
+          "gaps": 25
+        },
+        {
+          "track_id": 5,
+          "observations": 4,
+          "first_sample": 87,
+          "last_sample": 90,
+          "gaps": 0
+        }
+      ],
+      "peak_reserved_mib": 104.0,
+      "video_id": "no_fall/standing/nf_raw_s_2/nf_raw_s_2/S_M_01_resized.mp4",
+      "status": "ok",
+      "signature": {
+        "model_sha256": "a083adb42303728ae14c4bd6bd56d80da46f82fb2564dbd6f31dcc92ea321646",
+        "ultralytics": "8.4.218",
+        "torch": "2.6.0+cu124",
+        "opencv": "5.1.0",
+        "fps": 30,
+        "imgsz": 640,
+        "conf": 0.25,
+        "device": "0",
+        "schema": 2,
+        "quantize": 16,
+        "annotate": true,
+        "source_size": 3772855,
+        "source_mtime": 1704912260000000000
+      },
+      "decoded": 120,
+      "sampled": 120,
+      "detected_frames": 120,
+      "rows": 165,
+      "seconds": 3.709,
+      "warnings": [],
+      "csv_bytes": 252365
+    },
+    {
+      "coverage": 1.0,
+      "multi_frames": 0,
+      "untracked": 0,
+      "keypoints": 1513,
+      "mean_kp_conf": 0.9671876936343358,
+      "low_kp": 0,
+      "zero_kp": 0,
+      "tracks": [
+        {
+          "track_id": 1,
+          "observations": 89,
+          "first_sample": 0,
+          "last_sample": 88,
+          "gaps": 0
+        }
+      ],
+      "peak_reserved_mib": 104.0,
+      "video_id": "no_fall/standing/nf_raw_s_3/nf_raw_s_3/S_N_99_resized.mp4",
+      "status": "ok",
+      "signature": {
+        "model_sha256": "a083adb42303728ae14c4bd6bd56d80da46f82fb2564dbd6f31dcc92ea321646",
+        "ultralytics": "8.4.218",
+        "torch": "2.6.0+cu124",
+        "opencv": "5.1.0",
+        "fps": 30,
+        "imgsz": 640,
+        "conf": 0.25,
+        "device": "0",
+        "schema": 2,
+        "quantize": 16,
+        "annotate": true,
+        "source_size": 1962291,
+        "source_mtime": 1704904432000000000
+      },
+      "decoded": 89,
+      "sampled": 89,
+      "detected_frames": 89,
+      "rows": 89,
+      "seconds": 2.65,
+      "warnings": [],
+      "csv_bytes": 140210
+    },
+    {
+      "coverage": 1.0,
+      "multi_frames": 0,
+      "untracked": 0,
+      "keypoints": 1530,
+      "mean_kp_conf": 0.9745571959252451,
+      "low_kp": 30,
+      "zero_kp": 0,
+      "tracks": [
+        {
+          "track_id": 1,
+          "observations": 90,
+          "first_sample": 0,
+          "last_sample": 89,
+          "gaps": 0
+        }
+      ],
+      "peak_reserved_mib": 104.0,
+      "video_id": "no_fall/chair/nf_raw_c_2/nf_raw_c_2/C_M_01_resized.mp4",
+      "status": "ok",
+      "signature": {
+        "model_sha256": "a083adb42303728ae14c4bd6bd56d80da46f82fb2564dbd6f31dcc92ea321646",
+        "ultralytics": "8.4.218",
+        "torch": "2.6.0+cu124",
+        "opencv": "5.1.0",
+        "fps": 30,
+        "imgsz": 640,
+        "conf": 0.25,
+        "device": "0",
+        "schema": 2,
+        "quantize": 16,
+        "annotate": true,
+        "source_size": 3363619,
+        "source_mtime": 1704908496000000000
+      },
+      "decoded": 90,
+      "sampled": 90,
+      "detected_frames": 90,
+      "rows": 90,
+      "seconds": 2.735,
+      "warnings": [],
+      "csv_bytes": 139252
+    },
+    {
+      "coverage": 1.0,
+      "multi_frames": 168,
+      "untracked": 0,
+      "keypoints": 16592,
+      "mean_kp_conf": 0.4683407742813905,
+      "low_kp": 8248,
+      "zero_kp": 69,
+      "tracks": [
+        {
+          "track_id": 1,
+          "observations": 168,
+          "first_sample": 0,
+          "last_sample": 167,
+          "gaps": 0
+        },
+        {
+          "track_id": 2,
+          "observations": 168,
+          "first_sample": 0,
+          "last_sample": 167,
+          "gaps": 0
+        },
+        {
+          "track_id": 3,
+          "observations": 168,
+          "first_sample": 0,
+          "last_sample": 167,
+          "gaps": 0
+        },
+        {
+          "track_id": 4,
+          "observations": 168,
+          "first_sample": 0,
+          "last_sample": 167,
+          "gaps": 0
+        },
+        {
+          "track_id": 5,
+          "observations": 168,
+          "first_sample": 0,
+          "last_sample": 167,
+          "gaps": 0
+        },
+        {
+          "track_id": 8,
+          "observations": 2,
+          "first_sample": 5,
+          "last_sample": 6,
+          "gaps": 0
+        },
+        {
+          "track_id": 9,
+          "observations": 134,
+          "first_sample": 25,
+          "last_sample": 167,
+          "gaps": 9
+        }
+      ],
+      "peak_reserved_mib": 104.0,
+      "video_id": "no_fall/chair/nf_raw_c_3/nf_raw_c_3/C_N_99_resized.mp4",
+      "status": "ok",
+      "signature": {
+        "model_sha256": "a083adb42303728ae14c4bd6bd56d80da46f82fb2564dbd6f31dcc92ea321646",
+        "ultralytics": "8.4.218",
+        "torch": "2.6.0+cu124",
+        "opencv": "5.1.0",
+        "fps": 30,
+        "imgsz": 640,
+        "conf": 0.25,
+        "device": "0",
+        "schema": 2,
+        "quantize": 16,
+        "annotate": true,
+        "source_size": 5072106,
+        "source_mtime": 1704895992000000000
+      },
+      "decoded": 168,
+      "sampled": 168,
+      "detected_frames": 168,
+      "rows": 976,
+      "seconds": 5.68,
+      "warnings": [],
+      "csv_bytes": 1464761
+    }
+  ]
+}

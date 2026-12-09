@@ -1,0 +1,85 @@
+{
+  "coverage": 1.0,
+  "multi_frames": 168,
+  "untracked": 0,
+  "keypoints": 16592,
+  "mean_kp_conf": 0.4683407742813905,
+  "low_kp": 8248,
+  "zero_kp": 69,
+  "tracks": [
+    {
+      "track_id": 1,
+      "observations": 168,
+      "first_sample": 0,
+      "last_sample": 167,
+      "gaps": 0
+    },
+    {
+      "track_id": 2,
+      "observations": 168,
+      "first_sample": 0,
+      "last_sample": 167,
+      "gaps": 0
+    },
+    {
+      "track_id": 3,
+      "observations": 168,
+      "first_sample": 0,
+      "last_sample": 167,
+      "gaps": 0
+    },
+    {
+      "track_id": 4,
+      "observations": 168,
+      "first_sample": 0,
+      "last_sample": 167,
+      "gaps": 0
+    },
+    {
+      "track_id": 5,
+      "observations": 168,
+      "first_sample": 0,
+      "last_sample": 167,
+      "gaps": 0
+    },
+    {
+      "track_id": 8,
+      "observations": 2,
+      "first_sample": 5,
+      "last_sample": 6,
+      "gaps": 0
+    },
+    {
+      "track_id": 9,
+      "observations": 134,
+      "first_sample": 25,
+      "last_sample": 167,
+      "gaps": 9
+    }
+  ],
+  "peak_reserved_mib": 104.0,
+  "video_id": "no_fall/chair/nf_raw_c_3/nf_raw_c_3/C_N_99_resized.mp4",
+  "status": "ok",
+  "signature": {
+    "model_sha256": "a083adb42303728ae14c4bd6bd56d80da46f82fb2564dbd6f31dcc92ea321646",
+    "ultralytics": "8.4.218",
+    "torch": "2.6.0+cu124",
+    "opencv": "5.1.0",
+    "fps": 30,
+    "imgsz": 640,
+    "conf": 0.25,
+    "device": "0",
+    "schema": 2,
+    "quantize": 16,
+    "annotate": true,
+    "source_size": 5072106,
+    "source_mtime": 1704895992000000000
+  },
+  "decoded": 168,
+  "sampled": 168,
+  "detected_frames": 168,
+  "rows": 976,
+  "seconds": 5.68,
+  "warnings": [],
+  "csv_bytes": 1464761
+}

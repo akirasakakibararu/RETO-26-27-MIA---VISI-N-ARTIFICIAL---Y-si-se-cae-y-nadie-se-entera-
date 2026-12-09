@@ -1,0 +1,99 @@
+{
+  "coverage": 1.0,
+  "multi_frames": 105,
+  "untracked": 0,
+  "keypoints": 11084,
+  "mean_kp_conf": 0.45029648830317626,
+  "low_kp": 5617,
+  "zero_kp": 0,
+  "tracks": [
+    {
+      "track_id": 1,
+      "observations": 105,
+      "first_sample": 0,
+      "last_sample": 104,
+      "gaps": 0
+    },
+    {
+      "track_id": 2,
+      "observations": 105,
+      "first_sample": 0,
+      "last_sample": 104,
+      "gaps": 0
+    },
+    {
+      "track_id": 3,
+      "observations": 105,
+      "first_sample": 0,
+      "last_sample": 104,
+      "gaps": 0
+    },
+    {
+      "track_id": 4,
+      "observations": 105,
+      "first_sample": 0,
+      "last_sample": 104,
+      "gaps": 0
+    },
+    {
+      "track_id": 5,
+      "observations": 105,
+      "first_sample": 0,
+      "last_sample": 104,
+      "gaps": 0
+    },
+    {
+      "track_id": 6,
+      "observations": 105,
+      "first_sample": 0,
+      "last_sample": 104,
+      "gaps": 0
+    },
+    {
+      "track_id": 7,
+      "observations": 14,
+      "first_sample": 0,
+      "last_sample": 14,
+      "gaps": 1
+    },
+    {
+      "track_id": 9,
+      "observations": 6,
+      "first_sample": 30,
+      "last_sample": 50,
+      "gaps": 15
+    },
+    {
+      "track_id": 12,
+      "observations": 2,
+      "first_sample": 102,
+      "last_sample": 104,
+      "gaps": 1
+    }
+  ],
+  "peak_reserved_mib": 180.0,
+  "video_id": "no_fall/chair/nf_raw_c_3/nf_raw_c_3/C_N_99_resized.mp4",
+  "status": "ok",
+  "signature": {
+    "model_sha256": "a083adb42303728ae14c4bd6bd56d80da46f82fb2564dbd6f31dcc92ea321646",
+    "ultralytics": "8.4.218",
+    "torch": "2.6.0+cu124",
+    "opencv": "5.1.0",
+    "fps": 15,
+    "imgsz": 960,
+    "conf": 0.25,
+    "device": "0",
+    "schema": 2,
+    "quantize": 16,
+    "annotate": true,
+    "source_size": 5072106,
+    "source_mtime": 1704895992000000000
+  },
+  "decoded": 168,
+  "sampled": 105,
+  "detected_frames": 105,
+  "rows": 652,
+  "seconds": 4.119,
+  "warnings": [],
+  "csv_bytes": 1067151
+}

@@ -1,0 +1,38 @@
+# --- Python ---
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.venv/
+venv/
+env/
+
+# --- Editor / sistema ---
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# --- Logs de terminal locales ---
+ejecutar.txt
+*.log
+
+# --- Dataset FallVision (16 GB): se regenera con los scripts 00-03 ---
+datasets/fallvision/raw/
+datasets/fallvision/archives/
+*.rar
+*.part
+*.tmp
+*.json.tmp
+
+# --- Vídeos anotados generados por los benchmarks (se regeneran con 05_generar_keypoints_v2.py) ---
+datasets/fallvision/benchmarks/*/annotated/
+
+# --- Salidas de entrenamiento de Ultralytics (se conserva solo best.pt) ---
+runs/**/*
+!runs/**/
+!runs/**/best.pt
+
+# --- Secretos ---
+.env
+*.key

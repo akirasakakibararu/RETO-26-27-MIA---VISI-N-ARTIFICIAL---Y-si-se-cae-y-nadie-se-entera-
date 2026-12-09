@@ -1,0 +1,43 @@
+{
+  "coverage": 1.0,
+  "multi_frames": 0,
+  "untracked": 0,
+  "keypoints": 1513,
+  "mean_kp_conf": 0.9671876936343358,
+  "low_kp": 0,
+  "zero_kp": 0,
+  "tracks": [
+    {
+      "track_id": 1,
+      "observations": 89,
+      "first_sample": 0,
+      "last_sample": 88,
+      "gaps": 0
+    }
+  ],
+  "peak_reserved_mib": 104.0,
+  "video_id": "no_fall/standing/nf_raw_s_3/nf_raw_s_3/S_N_99_resized.mp4",
+  "status": "ok",
+  "signature": {
+    "model_sha256": "a083adb42303728ae14c4bd6bd56d80da46f82fb2564dbd6f31dcc92ea321646",
+    "ultralytics": "8.4.218",
+    "torch": "2.6.0+cu124",
+    "opencv": "5.1.0",
+    "fps": 30,
+    "imgsz": 640,
+    "conf": 0.25,
+    "device": "0",
+    "schema": 2,
+    "quantize": 16,
+    "annotate": true,
+    "source_size": 1962291,
+    "source_mtime": 1704904432000000000
+  },
+  "decoded": 89,
+  "sampled": 89,
+  "detected_frames": 89,
+  "rows": 89,
+  "seconds": 2.65,
+  "warnings": [],
+  "csv_bytes": 140210
+}

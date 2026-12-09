@@ -1,0 +1,22 @@
+# Python 3.12
+# PyTorch con CUDA: instalar antes desde https://pytorch.org (p. ej. cu124)
+torch>=2.6.0
+torchvision>=0.21.0
+
+# Modelo de pose (YOLO26-pose) y seguimiento (ByteTrack usa lap)
+ultralytics>=8.4.0
+lap>=0.5.12
+
+# Vídeo e imagen
+opencv-python>=4.10.0
+
+# Datos
+numpy>=2.0.0
+pandas>=2.2.0
+
+# Descarga del dataset (Harvard Dataverse)
+requests>=2.32.0
+urllib3>=2.2.0
+tqdm>=4.66.0
+
+# Nota: 03_extraer_videos.py necesita 7-Zip instalado en el sistema (no es un paquete de pip).

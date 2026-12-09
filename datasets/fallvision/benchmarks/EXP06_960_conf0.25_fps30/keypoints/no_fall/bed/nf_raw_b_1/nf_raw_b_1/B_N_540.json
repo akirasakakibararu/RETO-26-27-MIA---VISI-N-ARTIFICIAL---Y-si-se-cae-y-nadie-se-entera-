@@ -1,0 +1,50 @@
+{
+  "coverage": 0.9733333333333334,
+  "multi_frames": 35,
+  "untracked": 0,
+  "keypoints": 3077,
+  "mean_kp_conf": 0.7312770517452762,
+  "low_kp": 436,
+  "zero_kp": 0,
+  "tracks": [
+    {
+      "track_id": 1,
+      "observations": 146,
+      "first_sample": 0,
+      "last_sample": 149,
+      "gaps": 4
+    },
+    {
+      "track_id": 2,
+      "observations": 35,
+      "first_sample": 67,
+      "last_sample": 120,
+      "gaps": 19
+    }
+  ],
+  "peak_reserved_mib": 122.0,
+  "video_id": "no_fall/bed/nf_raw_b_1/nf_raw_b_1/B_N_540.mp4",
+  "status": "ok",
+  "signature": {
+    "model_sha256": "a083adb42303728ae14c4bd6bd56d80da46f82fb2564dbd6f31dcc92ea321646",
+    "ultralytics": "8.4.218",
+    "torch": "2.6.0+cu124",
+    "opencv": "5.1.0",
+    "fps": 30,
+    "imgsz": 960,
+    "conf": 0.25,
+    "device": "0",
+    "schema": 2,
+    "quantize": 16,
+    "annotate": true,
+    "source_size": 305477,
+    "source_mtime": 1704868612000000000
+  },
+  "decoded": 150,
+  "sampled": 150,
+  "detected_frames": 146,
+  "rows": 185,
+  "seconds": 3.498,
+  "warnings": [],
+  "csv_bytes": 279387
+}
