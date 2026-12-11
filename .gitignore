@@ -36,3 +36,13 @@ runs/**/*
 # --- Secretos ---
 .env
 *.key
+
+# --- Vídeos anotados de pose_v2 (se regeneran con 05_generar_keypoints_v2.py --annotate) ---
+datasets/fallvision/pose_v2/*/annotated/
+
+# --- Vídeos sintéticos de la clase (169 MB): se comparten fuera del repositorio ---
+# Se sube solo el catálogo (videos/sinteticos/catalogo.csv)
+videos/sinteticos/**/*.mp4
+videos/sinteticos/**/*.mov
+videos/sinteticos/**/*.avi
+videos/sinteticos/**/*.mkv

@@ -13,8 +13,8 @@
     "annotate": true
   },
   "counts": {
-    "procesado": 12,
-    "omitido": 0,
+    "procesado": 0,
+    "omitido": 12,
     "error": 0
   },
   "excluded": [

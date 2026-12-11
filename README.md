@@ -39,6 +39,8 @@ Fotograma → Modelo de pose (YOLO26-pose) → 17 puntos + confianza → Reglas 
 │   ├── 05_generar_keypoints_v2.py   # Extracción de pose + ByteTrack, reanudable
 │   ├── 06_evaluar_reglas.py         # Aplica las reglas a los CSV de keypoints y mide aciertos
 │   ├── 07_caidas_webcam.py          # Demo en directo con la webcam
+│   ├── 08_catalogo_sinteticos.py    # Catálogo de los vídeos sintéticos de la clase
+│   ├── 09_repartir.py               # Reparto train / val / test por grupos (persona o habitación)
 │   ├── reglas_caida.py              # Reglas de caída con zona de duda (NORMAL/DUDA/CAIDA)
 │   └── descargar_fallvision.py
 ├── config/zonas.json                # Zonas de cama/sofá marcadas en la webcam (se crea con la tecla S)
@@ -49,7 +51,12 @@ Fotograma → Modelo de pose (YOLO26-pose) → 17 puntos + confianza → Reglas 
 │   ├── benchmarks/                  # Comparativa de configuraciones (imgsz, conf, fps)
 │   └── pose_v2/                     # Keypoints extraídos (CSV/JSON)
 ├── original/posture-aware-fall-detection-main/   # Proyecto de referencia (licencia MIT)
-├── videos/                          # Vídeos de prueba
+├── videos/
+│   ├── prueba.mp4                   # Vídeo sintético de ejemplo
+│   └── sinteticos/                  # Vídeos sintéticos de la clase
+│       ├── catalogo.csv             # Una fila por vídeo: etiqueta, grupo, reparto, tiempos, fuente
+│       ├── caida/                   # 19 vídeos con caída
+│       └── nocaida/                 # 29 vídeos sin caída
 ├── extraer_esqueletos.py            # Ejemplo mínimo: vídeo → CSV de keypoints
 ├── yolo26s-pose.pt                  # Pesos del modelo de pose
 └── requirements.txt
@@ -115,11 +122,32 @@ python scripts/07_caidas_webcam.py --video videos/prueba.mp4 --guardar resultado
   - si dos personas se cruzan o una queda tapada, el seguimiento puede confundirlas y dar falsas alarmas (o avisar dos veces de la misma persona; se envía un solo aviso hasta que se atienda);
   - una persona en la tele, un póster o un reflejo puede contar como persona (se filtran las detecciones pequeñas, poco seguras o fugaces, pero no siempre).
 
+## Vídeos sintéticos y reparto
+
+Los 48 vídeos de la clase están en `videos/sinteticos/` y se describen en `catalogo.csv`.
+
+```bash
+python scripts/08_catalogo_sinteticos.py   # actualiza duración, fps, duplicados (conserva lo escrito a mano)
+python scripts/09_repartir.py --ver        # muestra el reparto
+```
+
+| Parte | Vídeos | Caída | No caída | Cae y se levanta |
+|---|---|---|---|---|
+| train | 34 | 13 | 21 | 1 |
+| val | 7 | 3 | 4 | 1 |
+| test | 7 | 3 | 4 | 1 |
+
+- Se reparte por **grupos**: los vídeos con la misma persona o habitación van juntos.
+- Solo en train (no son el cliente o no es su casa): los 3 vídeos con un hombre joven y las 2 caídas fuera de casa.
+- **Test no se usa para ajustar nada**: se pasa una sola vez al final.
+
 ## Qué no está en el repositorio
 
 - `datasets/fallvision/raw/` y `archives/`: los vídeos de FallVision (16 GB). Se descargan con los scripts 00-03.
 - `datasets/fallvision/benchmarks/*/annotated/`: vídeos anotados con el esqueleto. Se regeneran con `05_generar_keypoints_v2.py`.
 - `runs/`: salidas de entrenamiento, salvo los `best.pt`.
+- `videos/sinteticos/**/*.mp4|.mov`: los vídeos sintéticos de la clase (169 MB). Solo se sube `catalogo.csv`; los vídeos se copian a mano en `videos/sinteticos/caida/` y `videos/sinteticos/nocaida/` respetando las rutas del catálogo.
+- `datasets/fallvision/pose_v2/*/annotated/`: vídeos con el esqueleto dibujado (se regeneran con `05_generar_keypoints_v2.py --annotate`).
 
 ## Estado
 
@@ -128,7 +156,7 @@ python scripts/07_caidas_webcam.py --video videos/prueba.mp4 --guardar resultado
 - [x] Comparativa de configuraciones del modelo de pose
 - [ ] Definición de caída para el cliente (plantilla en `docs/`, umbrales provisionales)
 - [ ] Vídeos sintéticos y etiquetado
-- [ ] Reparto train / validación / test por vídeo
+- [x] Reparto train / validación / test por vídeo (`09_repartir.py`: 34 / 7 / 7)
 - [ ] Reentrenamiento (`best.pt`)
 - [x] Reglas y zona de duda (provisional, pendiente de ajustar con train)
 - [ ] Pruebas y análisis de fallos
