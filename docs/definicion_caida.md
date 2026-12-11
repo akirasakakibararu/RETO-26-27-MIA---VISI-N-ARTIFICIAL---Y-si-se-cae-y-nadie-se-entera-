@@ -84,7 +84,8 @@ ___
 | D7 | Si sale andando por un borde de la imagen | No es caída: «ha salido de la imagen» | Se fue de pie por la puerta | ___ | `MARGEN_BORDE` |
 | D8 | Confianza mínima de un punto para usarlo | 0,3 | Por debajo, el punto suele estar inventado (de noche, tapado) | ___ | `CONF_KP_MIN` |
 | D9 | Qué hace si no ve a nadie | Si antes estaba de pie y normal: nada («sin persona»). Si estaba en el suelo o en duda: ver D6 | ___ | ___ | — |
-| D10 | Varias personas en la imagen | Se sigue a la de caja más grande | Vive sola; el resto suelen ser detecciones falsas o visitas | ___ | `elegir_persona()` |
+| D10 | Varias personas en la imagen | **Modo una persona (por defecto):** se sigue a la de caja más grande. **Modo varias (opcional, tecla M):** reglas por persona; solo se siguen detecciones con lado mayor ≥ 15 % del fotograma, confianza ≥ 0,5 y vistas ≥ 1 s; se olvidan tras 5 s sin verlas estando en NORMAL | Vive sola; el modo varias da más falsas alarmas si se cruzan o se tapan, o por la tele y los reflejos | ___ | `elegir_persona()`, `SeguidorPersonas`, `MIN_TAM_PERSONA`, `MIN_CONF_PERSONA`, `T_ESTABLE`, `T_OLVIDO` |
+| D11 | Si cae una persona y hay otra presente (modo varias) | Se avisa igual; el aviso indica cuántas personas más hay | ___ (decidir: ¿avisar igual o con menor prioridad, si hay alguien que puede ayudar?) | ___ | `enviar_aviso()` |
 
 ### Zona de duda
 

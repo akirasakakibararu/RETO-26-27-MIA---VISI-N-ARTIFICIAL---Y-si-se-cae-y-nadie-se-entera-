@@ -15,11 +15,20 @@ Teclas:
   s        guardar las zonas (config/zonas.json), se cargan solas al arrancar
   p        modo privacidad: solo el esqueleto sobre fondo negro
   r        "atendido": la persona de guardia confirma y el sistema vuelve a NORMAL
+  m        cambiar entre modo una persona (recomendado) y modo varias personas
+
+Modos:
+  una     sigue solo a la persona más grande (la más cercana). Más robusto. Es el recomendado:
+          el cliente vive solo/a. Si hay más gente, lo indica en pantalla.
+  varias  aplica las reglas a cada persona por separado (seguimiento ByteTrack). Inconvenientes:
+          si dos personas se cruzan o una queda tapada, el seguimiento puede confundirlas y dar
+          falsas alarmas; una persona en la tele o un reflejo también puede contar como persona.
 
 Ejemplos:
   python scripts/07_caidas_webcam.py
   python scripts/07_caidas_webcam.py --t-aviso 5            # para la demo, sin esperar 30 s
   python scripts/07_caidas_webcam.py --modelo runs/pose/train/weights/best.pt
+  python scripts/07_caidas_webcam.py --modo varias
   python scripts/07_caidas_webcam.py --video videos/prueba.mp4 --guardar resultados/prueba_decision.mp4
 """
 import argparse
@@ -49,6 +58,14 @@ ANCHO_PANTALLA = 960  # se dibuja siempre a este ancho para que el texto se lea
 ESQUELETO = [(5, 6), (5, 7), (7, 9), (6, 8), (8, 10), (5, 11), (6, 12), (11, 12),
              (11, 13), (13, 15), (12, 14), (14, 16), (0, 5), (0, 6)]
 COLOR = {rc.NORMAL: (60, 180, 60), rc.DUDA: (0, 190, 255), rc.CAIDA: (40, 40, 230)}  # BGR
+GRIS = (150, 150, 150)
+GRAVEDAD = {rc.NORMAL: 0, rc.DUDA: 1, rc.CAIDA: 2}
+T_AVISO_MODO = 6.0  # s que se muestra el aviso grande al pasar a modo varias
+AVISO_VARIAS = ('Modo VARIAS PERSONAS: menos fiable que el de una persona.\n'
+                '  - Si dos personas se cruzan o una queda tapada, el seguimiento puede confundirlas\n'
+                '    y dar falsas alarmas (o avisar dos veces de la misma persona).\n'
+                '  - Una persona en la tele, un poster o un reflejo puede contar como persona.\n'
+                '  Recomendado: modo una persona (tecla M).')
 
 
 def ascii(texto):
@@ -94,6 +111,23 @@ def dibujar_zonas(img, zonas, en_curso):
             cv2.polylines(img, [np.array(pts, np.int32)], False, (255, 170, 60), 2)
 
 
+def dibujar_modo(img, modo, n_personas, aviso_modo):
+    h, w = img.shape[:2]
+    etiqueta = 'MODO: 1 persona' if modo == 'una' else 'MODO: varias personas'
+    escribir(img, etiqueta, (w - 250, 95), 0.6, (255, 255, 255), 1)
+    if modo == 'una' and n_personas > 1:
+        escribir(img, f'Hay {n_personas} personas: se sigue solo a la mas cercana (M = varias)',
+                 (12, 125), 0.55, (0, 220, 255))
+    elif modo == 'varias':
+        escribir(img, 'Varias personas: menos fiable si se cruzan o se tapan', (12, 125), 0.55, (0, 220, 255))
+    if aviso_modo:
+        lineas = AVISO_VARIAS.split('\n')
+        y0 = h // 2 - 20 * len(lineas)
+        cv2.rectangle(img, (40, y0 - 35), (w - 40, y0 + 30 * len(lineas)), (0, 120, 200), -1)
+        for i, linea in enumerate(lineas):
+            escribir(img, linea, (60, y0 + 30 * i), 0.6 if i else 0.7, (255, 255, 255), 2 if i == 0 else 1)
+
+
 def dibujar_panel(img, d, t_aviso, fps, aviso_activo, marcando):
     h, w = img.shape[:2]
     color = COLOR[d.estado]
@@ -124,11 +158,18 @@ def dibujar_panel(img, d, t_aviso, fps, aviso_activo, marcando):
         escribir(img, 'MARCANDO ZONA: clic izq = punto, clic der = cerrar', (12, 100), 0.6, (255, 200, 120), 2)
 
 
-def enviar_aviso(d):
+def enviar_aviso(d, otras_personas=0):
     """Aviso simulado. Aquí iría la notificación real (SMS, app) al familiar o a teleasistencia.
     Nunca se llama al 112: decide la persona que recibe el aviso."""
     hora = datetime.now().strftime('%H:%M:%S')
-    print(f'[{hora}] AVISO al contacto: posible caída. {d.motivo}. Llame para comprobar.', flush=True)
+    extra = f' Hay {otras_personas} persona(s) más en la imagen.' if otras_personas else ''
+    print(f'[{hora}] AVISO al contacto: posible caída. {d.motivo}.{extra} Llame para comprobar.', flush=True)
+
+
+def resetear_seguimiento(modelo):
+    """Borra los números de seguimiento de ByteTrack (al cambiar de modo o al atender un aviso)."""
+    for tracker in getattr(modelo.predictor, 'trackers', None) or []:
+        tracker.reset()
 
 
 def cargar_zonas():
@@ -148,6 +189,8 @@ def main():
     p.add_argument('--device', default=None, help='0 = GPU, cpu = CPU (por defecto, automático)')
     p.add_argument('--guardar', type=Path, help='guardar el vídeo con la decisión (solo con --video)')
     p.add_argument('--sin-ventana', action='store_true', help='no mostrar ventana (procesar un --video)')
+    p.add_argument('--modo', choices=('una', 'varias'), default='una',
+                   help='una persona (recomendado) o varias personas (ver inconvenientes con --help)')
     args = p.parse_args()
 
     if args.guardar and not args.video:
@@ -166,7 +209,18 @@ def main():
         sys.exit(f'No se pudo abrir {"el vídeo " + str(args.video) if args.video else "la cámara " + str(args.camara)}')
 
     zonas = cargar_zonas()
-    detector = rc.DetectorCaidas(t_suelo_aviso=args.t_aviso, zonas_descanso=zonas)
+    modo = args.modo
+
+    def nuevo_sistema():
+        if modo == 'una':
+            return rc.DetectorCaidas(t_suelo_aviso=args.t_aviso, zonas_descanso=zonas)
+        return rc.SeguidorPersonas(t_suelo_aviso=args.t_aviso, zonas_descanso=zonas)
+
+    sistema = nuevo_sistema()
+    aviso_modo_hasta = 0.0
+    if modo == 'varias':
+        print(AVISO_VARIAS)
+        aviso_modo_hasta = time.monotonic() + T_AVISO_MODO
     estado = {'marcando': False, 'en_curso': [], 'tam': (1, 1)}
 
     def raton(evento, x, y, *_):
@@ -189,7 +243,7 @@ def main():
     privacidad = aviso_activo = False
     n_frame, t0, fps = 0, time.monotonic(), 0.0
     ultimo = time.monotonic()
-    print(f'Modelo: {args.modelo} | aviso a los {args.t_aviso:g} s | zonas: {len(zonas)}')
+    print(f'Modelo: {args.modelo} | modo: {modo} | aviso a los {args.t_aviso:g} s | zonas: {len(zonas)}')
     try:
         while True:
             ok, frame = cap.read()
@@ -202,27 +256,66 @@ def main():
             t = n_frame / fps_video if fps_video else time.monotonic() - t0
             n_frame += 1
 
-            res = modelo.predict(frame, imgsz=args.imgsz, conf=args.conf, device=args.device, verbose=False)[0]
+            # Modo una: detección simple. Modo varias: detección + seguimiento (número por persona).
+            opciones = dict(imgsz=args.imgsz, conf=args.conf, device=args.device, verbose=False)
+            if modo == 'una':
+                res = modelo.predict(frame, **opciones)[0]
+            else:
+                res = modelo.track(frame, persist=True, tracker='bytetrack.yaml', **opciones)[0]
             dets = []
             if res.boxes is not None and res.keypoints is not None and len(res.boxes):
                 cajas = res.boxes.xyxy.cpu().numpy()
                 confs = res.boxes.conf.cpu().numpy()
                 puntos = res.keypoints.data.cpu().numpy()
-                dets = [(cajas[i], puntos[i], confs[i]) for i in range(len(cajas))]
-            persona = rc.elegir_persona(dets)
-            if persona is None:
-                d = detector.actualizar(t)
-            else:
-                caja, pts, _ = persona
-                d = detector.actualizar(t, pts, caja, w, h)
+                ids = res.boxes.id.int().cpu().tolist() if res.boxes.id is not None else [None] * len(cajas)
+                dets = [(ids[i], cajas[i], puntos[i], confs[i]) for i in range(len(cajas))]
 
-            if d.evento == 'AVISO':
-                aviso_activo = True
-                enviar_aviso(d)
-            elif d.evento == 'CAIDA_RECUPERADA':
-                print(f'[{datetime.now():%H:%M:%S}] Registro: caída con recuperación (se levantó sola). Sin aviso.')
-            elif d.evento == 'LEVANTADA_TRAS_AVISO':
-                print(f'[{datetime.now():%H:%M:%S}] Se ha levantado tras el aviso.')
+            # dibujables: (etiqueta, caja, puntos, color); decisiones: [(etiqueta, Decision)]
+            dibujables, decisiones = [], []
+            if modo == 'una':
+                persona = rc.elegir_persona([(c, pts, cf) for _, c, pts, cf in dets])
+                if persona is None:
+                    d = sistema.actualizar(t)
+                else:
+                    d = sistema.actualizar(t, persona[1], persona[0], w, h)
+                    dibujables.append(('', persona[0], persona[1], COLOR[d.estado]))
+                decisiones.append(('', d))
+            else:
+                for pid, p in sistema.actualizar(t, dets, w, h).items():
+                    d = p['decision']
+                    if d is not None:
+                        decisiones.append((f'P{pid}', d))
+                    if p['caja'] is not None:
+                        color = COLOR[d.estado] if d is not None else GRIS
+                        texto = f'P{pid} {d.estado}' if d is not None else f'P{pid} nueva'
+                        if d is not None and d.estado != rc.NORMAL:
+                            texto += f' {d.segundos:.0f}s'
+                        dibujables.append((texto, p['caja'], p['puntos'], color))
+
+            for etiqueta, d in decisiones:
+                quien = f'{etiqueta}: ' if etiqueta else ''
+                if d.evento == 'AVISO':
+                    if aviso_activo:   # un solo aviso hasta que se atienda (evita duplicados por cambio de número)
+                        print(f'[{datetime.now():%H:%M:%S}] {quien}posible caída (aviso ya enviado, pendiente de atender).')
+                    else:
+                        aviso_activo = True
+                        otras = sum(1 for e, o in decisiones if e != etiqueta and o.postura != 'sin_persona')
+                        enviar_aviso(d if not etiqueta else rc.Decision(d.estado, quien + d.motivo), otras)
+                elif d.evento == 'CAIDA_RECUPERADA':
+                    print(f'[{datetime.now():%H:%M:%S}] {quien}caída con recuperación (se levantó sola). Sin aviso.')
+                elif d.evento == 'LEVANTADA_TRAS_AVISO':
+                    print(f'[{datetime.now():%H:%M:%S}] {quien}se ha levantado tras el aviso.')
+
+            # El panel muestra la situación más grave (CAIDA > DUDA > NORMAL).
+            if decisiones:
+                etiqueta, d = max(decisiones, key=lambda e: (GRAVEDAD[e[1].estado], e[1].segundos))
+                if etiqueta:
+                    d = rc.Decision(d.estado, f'{etiqueta}: {d.motivo}', d.postura, d.segundos,
+                                    d.velocidad, d.alto_rel, medidas=d.medidas)
+            elif dibujables:
+                d = rc.Decision(rc.NORMAL, f'persona nueva: comprobando ({rc.T_ESTABLE:g} s antes de aplicar reglas)')
+            else:
+                d = rc.Decision(rc.NORMAL, 'sin persona')
 
             # Dibujo: se escala a ANCHO_PANTALLA (las reglas ya han usado la imagen original).
             k = ANCHO_PANTALLA / w
@@ -230,14 +323,18 @@ def main():
             if privacidad:
                 lienzo[:] = 0
             dibujar_zonas(lienzo, zonas, estado['en_curso'])
-            if persona is not None:
-                pts_dib = persona[1].copy()
+            for texto, caja, pts, color in dibujables:
+                pts_dib = pts.copy()
                 pts_dib[:, :2] *= k
-                dibujar_esqueleto(lienzo, pts_dib, np.asarray(persona[0]) * k, COLOR[d.estado])
+                caja_dib = np.asarray(caja) * k
+                dibujar_esqueleto(lienzo, pts_dib, caja_dib, color)
+                if texto:
+                    escribir(lienzo, texto, (int(caja_dib[0]), max(int(caja_dib[1]) - 8, 90)), 0.6, color, 2)
             ahora = time.monotonic()
             fps = 0.9 * fps + 0.1 / max(ahora - ultimo, 1e-3)  # media suavizada
             ultimo = ahora
             dibujar_panel(lienzo, d, args.t_aviso, fps, aviso_activo, estado['marcando'])
+            dibujar_modo(lienzo, modo, len(dets), time.monotonic() < aviso_modo_hasta)
             estado['tam'] = lienzo.shape[1], lienzo.shape[0]  # el ratón marca sobre lo que se ve
 
             if args.guardar:
@@ -264,10 +361,23 @@ def main():
             elif tecla == ord('p'):
                 privacidad = not privacidad
             elif tecla == ord('r'):
-                # La persona de guardia ha atendido el aviso: se reinicia el detector.
-                detector = rc.DetectorCaidas(t_suelo_aviso=args.t_aviso, zonas_descanso=zonas)
+                # La persona de guardia ha atendido el aviso: se reinicia el sistema.
+                resetear_seguimiento(modelo)
+                sistema = nuevo_sistema()
                 aviso_activo = False
                 print(f'[{datetime.now():%H:%M:%S}] Aviso atendido. Vuelta a NORMAL.')
+            elif tecla == ord('m'):
+                # Cambiar de modo: las reglas empiezan de cero (el historial no sirve en el otro modo).
+                modo = 'varias' if modo == 'una' else 'una'
+                resetear_seguimiento(modelo)
+                sistema = nuevo_sistema()
+                aviso_activo = False
+                print(f'[{datetime.now():%H:%M:%S}] Cambio a modo {modo}.')
+                if modo == 'varias':
+                    print(AVISO_VARIAS)
+                    aviso_modo_hasta = time.monotonic() + T_AVISO_MODO
+                else:
+                    aviso_modo_hasta = 0.0
     finally:
         cap.release()
         if escritor is not None:

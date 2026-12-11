@@ -90,6 +90,7 @@ python scripts/06_evaluar_reglas.py
 
 # 4. Demo en directo con la webcam (--t-aviso 5 para no esperar 30 s)
 python scripts/07_caidas_webcam.py --t-aviso 5
+python scripts/07_caidas_webcam.py --t-aviso 5 --modo varias   # ver inconvenientes abajo
 
 # Vídeo con la decisión en pantalla (solo desde fichero: con la webcam no se graba)
 python scripts/07_caidas_webcam.py --video videos/prueba.mp4 --guardar resultados/prueba_decision.mp4
@@ -104,7 +105,15 @@ python scripts/07_caidas_webcam.py --video videos/prueba.mp4 --guardar resultado
 | `C` | Borrar las zonas |
 | `P` | Modo privacidad: solo el esqueleto sobre fondo negro |
 | `R` | Aviso atendido: vuelve a NORMAL |
+| `M` | Cambiar entre modo una persona (recomendado) y varias personas |
 | `Q` / `Esc` | Salir |
+
+### Modo una persona / varias personas
+
+- **Una persona (por defecto, recomendado):** sigue solo a la persona más grande (la más cercana). Si hay más gente, lo indica en pantalla.
+- **Varias personas:** aplica las reglas a cada persona por separado, con seguimiento ByteTrack. Inconvenientes, que el programa muestra al activarlo:
+  - si dos personas se cruzan o una queda tapada, el seguimiento puede confundirlas y dar falsas alarmas (o avisar dos veces de la misma persona; se envía un solo aviso hasta que se atienda);
+  - una persona en la tele, un póster o un reflejo puede contar como persona (se filtran las detecciones pequeñas, poco seguras o fugaces, pero no siempre).
 
 ## Qué no está en el repositorio
 

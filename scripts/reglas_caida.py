@@ -57,6 +57,12 @@ ANG_DE_PIE = 30.0
 RATIO_DE_PIE = 0.8
 ALTURA_DE_PIE = 0.75
 VENTANA_REF = 10.0          # s de memoria de la altura de pie
+# D10 · Modo varias personas (opcional; por defecto se sigue a una sola persona)
+MIN_TAM_PERSONA = 0.15      # lado mayor de la caja / lado del fotograma: lo más pequeño suele ser tele, póster o reflejo.
+                            # Lado mayor y no alto: una persona tumbada tiene la caja baja pero larga.
+MIN_CONF_PERSONA = 0.5      # confianza mínima de la detección para seguirla
+T_ESTABLE = 1.0             # s viéndola antes de aplicarle reglas (descarta detecciones fugaces)
+T_OLVIDO = 5.0              # s sin verla, estando NORMAL, para olvidarla
 
 NORMAL, DUDA, CAIDA = 'NORMAL', 'DUDA', 'CAIDA'
 
@@ -277,3 +283,48 @@ def elegir_persona(detecciones):
     if not detecciones:
         return None
     return max(detecciones, key=lambda d: (d[0][2] - d[0][0]) * (d[0][3] - d[0][1]))
+
+
+class SeguidorPersonas:
+    """Modo varias personas: un DetectorCaidas por cada número de seguimiento (ByteTrack).
+
+    Inconvenientes (por eso no es el modo por defecto):
+      - Si dos personas se cruzan o una queda tapada, el seguimiento puede cambiarles el
+        número. Para las reglas, la anterior "desaparece" y, si estaba en el suelo o bajando,
+        entra en DUDA y puede acabar en aviso: más falsas alarmas.
+      - Personas en la tele, pósteres o reflejos tendrían sus propias reglas
+        (se filtran con MIN_TAM_PERSONA, MIN_CONF_PERSONA y T_ESTABLE, pero no siempre).
+    """
+
+    def __init__(self, t_suelo_aviso=T_SUELO_AVISO, zonas_descanso=None):
+        self.t_suelo_aviso = t_suelo_aviso
+        self.zonas = zonas_descanso
+        self.personas = {}   # id -> {'detector', 'primera', 'ultima', 'decision', 'caja', 'puntos'}
+
+    def actualizar(self, t, detecciones, ancho, alto):
+        """detecciones: [(id, caja, puntos, conf)]. Devuelve {id: persona} con su última Decision
+        (decision = None mientras no lleve T_ESTABLE s, todavía sin reglas)."""
+        vistas = set()
+        for pid, caja, puntos, conf in detecciones:
+            tam = max((caja[2] - caja[0]) / ancho, (caja[3] - caja[1]) / alto)
+            if pid is None or conf < MIN_CONF_PERSONA or tam < MIN_TAM_PERSONA:
+                continue
+            vistas.add(pid)
+            p = self.personas.setdefault(pid, dict(
+                detector=DetectorCaidas(self.t_suelo_aviso, self.zonas), primera=t, decision=None))
+            p.update(ultima=t, caja=caja, puntos=puntos)
+            if t - p['primera'] >= T_ESTABLE:
+                p['decision'] = p['detector'].actualizar(t, puntos, caja, ancho, alto)
+
+        for pid, p in list(self.personas.items()):
+            if pid in vistas:
+                continue
+            p['caja'] = p['puntos'] = None
+            if p['decision'] is None:            # nunca llegó a ser estable: se descarta
+                if t - p['ultima'] > T_ESTABLE:
+                    del self.personas[pid]
+                continue
+            p['decision'] = p['detector'].actualizar(t)   # sin verla: misma lógica que con una persona
+            if p['detector'].estado == NORMAL and t - p['ultima'] > T_OLVIDO:
+                del self.personas[pid]
+        return self.personas
