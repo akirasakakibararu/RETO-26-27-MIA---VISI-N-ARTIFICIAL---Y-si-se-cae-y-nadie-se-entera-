@@ -1,0 +1,12 @@
+﻿video_id,track_id,observations,first_sample,last_sample,gaps,coverage_video,mean_visible_kp,mean_visible_torso,weak_fraction,symmetry_checked,asymmetry_flags,mean_bbox_conf,review_candidate
+fall/bed/f_raw_b_3/f_raw_b_3/B_N_144_resized_anonymized.mp4,1,46,0,51,6,0.38333333333333336,12.978260869565217,4.0,0.0,46,7,0.4591621730638587,False
+fall/bed/f_raw_b_3/f_raw_b_3/B_N_144_resized_anonymized.mp4,4,78,26,112,9,0.65,12.76923076923077,4.0,0.0,78,15,0.5144512469951923,False
+fall/bed/f_raw_b_3/f_raw_b_3/B_N_144_resized_anonymized.mp4,7,6,114,119,0,0.05,13.666666666666666,4.0,0.0,6,4,0.5784505208333334,False
+fall/chair/f_raw_c_1/f_raw_c_1/C_M_98_resized.mp4,1,66,0,78,13,0.55,14.924242424242424,4.0,0.0,66,2,0.8534823330965909,False
+fall/chair/f_raw_c_1/f_raw_c_1/C_M_98_resized.mp4,3,32,88,119,0,0.26666666666666666,11.46875,4.0,0.0,32,1,0.3664360046386719,False
+fall/standing/f_raw_s_3/f_raw_s_3/S_N_435.mp4,1,79,0,89,11,0.8777777777777778,15.91139240506329,4.0,0.0,79,1,0.8332025069224683,False
+no_fall/bed/nf_raw_b_4/nf_raw_b_4/B_D_0188.mp4,2,27,9,36,1,0.54,12.481481481481481,3.3333333333333335,0.14814814814814814,21,1,0.8470775462962963,False
+no_fall/bed/nf_raw_b_4/nf_raw_b_4/B_D_0188.mp4,4,12,38,49,0,0.24,16.833333333333332,4.0,0.0,12,5,0.8209635416666666,False
+no_fall/chair/nf_raw_c_3/nf_raw_c_3/C_N_310_resized.mp4,1,120,0,119,0,1.0,17.0,4.0,0.0,120,18,0.9232381184895834,False
+no_fall/standing/nf_raw_s_1/nf_raw_s_1/S_D_058.mp4,1,6,0,5,0,0.04,3.1666666666666665,1.5,1.0,0,0,0.468505859375,True
+no_fall/standing/nf_raw_s_1/nf_raw_s_1/S_D_058.mp4,4,146,4,149,0,0.9733333333333334,9.582191780821917,2.458904109589041,0.14383561643835616,144,0,0.9020929205907534,False

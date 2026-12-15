@@ -1,0 +1,20 @@
+{
+  "expected": 8,
+  "processed": 8,
+  "errors": 0,
+  "tracks": 18,
+  "candidates": 14,
+  "review_tracks": 4,
+  "interpolated": 84,
+  "possible_links": 1,
+  "statuses": {
+    "candidate_review": 4,
+    "candidate": 3,
+    "no_detection": 1
+  },
+  "config": {
+    "conf": 0.3,
+    "max_gap": 3,
+    "max_span": 0.2
+  }
+}

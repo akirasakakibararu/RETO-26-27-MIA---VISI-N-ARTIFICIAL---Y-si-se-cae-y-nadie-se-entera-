@@ -1,0 +1,9 @@
+video_id,label,category,posture,sampled,detections,untracked,tracks,candidates,review_tracks,interpolated,status,time_basis
+no_fall/bed/nf_raw_b_2/nf_raw_b_2/B_N_01.mp4,0,no_fall,bed,90,90,0,1,1,0,4,candidate,decoder
+no_fall/bed/nf_raw_b_2/nf_raw_b_2/B_N_02.mp4,0,no_fall,bed,90,101,0,2,1,1,2,candidate,decoder
+no_fall/bed/nf_raw_b_2/nf_raw_b_2/B_N_08.mp4,0,no_fall,bed,120,119,0,2,2,0,12,candidate_review,decoder
+no_fall/bed/nf_raw_b_2/nf_raw_b_2/B_N_104.mp4,0,no_fall,bed,120,255,0,3,1,2,0,candidate,decoder
+fall/standing/f_raw_s_2/f_raw_s_2/S_M_130.mp4,1,fall,standing,87,77,7,2,2,0,17,candidate_review,decoder
+fall/bed/f_raw_b_2/f_raw_b_2/B_N_540.mp4,1,fall,bed,60,67,0,2,2,0,11,candidate_review,decoder
+no_fall/bed/nf_raw_b_1/nf_raw_b_1/B_N_349_resized.mp4,0,no_fall,bed,144,0,0,0,0,0,0,no_detection,decoder
+fall/chair/f_raw_c_2/f_raw_c_2/C_N_99_resized.mp4,1,fall,chair,48,278,0,6,5,1,38,candidate_review,decoder

@@ -46,3 +46,16 @@ videos/sinteticos/**/*.mp4
 videos/sinteticos/**/*.mov
 videos/sinteticos/**/*.avi
 videos/sinteticos/**/*.mkv
+
+# --- Vídeos anotados de benchmarks_v3 y pose_v3 (se regeneran con 05_generar_keypoints_v3) ---
+datasets/fallvision/benchmarks_v3/*/*/annotated/
+datasets/fallvision/pose_v3*/*/annotated/
+
+# --- Puntos de los 5866 vídeos (1,2 GB): se regeneran con 05_generar_keypoints_v3 ---
+datasets/fallvision/pose_v3/*/keypoints/
+
+# --- Trayectorias por persona de la limpieza (se regeneran con 06_limpiar_trayectorias) ---
+datasets/fallvision/limpieza_v1/*/tracks/
+
+# --- Puntos de los benchmarks_v3 (se regeneran con 05_generar_keypoints_v3; se sube comparativa.csv) ---
+datasets/fallvision/benchmarks_v3/*/*/keypoints/

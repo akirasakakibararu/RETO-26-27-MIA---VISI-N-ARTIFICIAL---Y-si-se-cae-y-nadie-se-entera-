@@ -115,6 +115,7 @@ def dibujar_modo(img, modo, n_personas, aviso_modo):
     h, w = img.shape[:2]
     etiqueta = 'MODO: 1 persona' if modo == 'una' else 'MODO: varias personas'
     escribir(img, etiqueta, (w - 250, 95), 0.6, (255, 255, 255), 1)
+    escribir(img, 'Pulsa M para cambiar de modo', (w - 250, 118), 0.5, (200, 200, 200), 1)
     if modo == 'una' and n_personas > 1:
         escribir(img, f'Hay {n_personas} personas: se sigue solo a la mas cercana (M = varias)',
                  (12, 125), 0.55, (0, 220, 255))
